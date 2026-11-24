@@ -52,6 +52,7 @@ namespace Zhuzbai.Platformer
             Changed?.Invoke(CurrentHealth);
             if (CurrentHealth == 0)
             {
+                AudioManager.Instance?.Play(GameSound.PlayerDeath, true);
                 Died?.Invoke();
                 var body = GetComponent<Rigidbody2D>();
                 if (body != null) { body.linearVelocity = Vector2.zero; body.angularVelocity = 0; }

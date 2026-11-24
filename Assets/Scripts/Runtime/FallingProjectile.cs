@@ -23,6 +23,8 @@ namespace Zhuzbai.Platformer
             body = GetComponent<Rigidbody2D>(); visual = GetComponent<SpriteRenderer>();
             born = Time.time; body.simulated = false;
         }
+        private void Start() => AudioManager.Instance?.Play(bomb ? GameSound.BombWarning : GameSound.RockWarning);
+
         private void Update()
         {
             if (spent) return;
@@ -41,17 +43,23 @@ namespace Zhuzbai.Platformer
             if (spent) return;
             if (bomb)
             {
-                if (float.IsPositiveInfinity(explodeAt)) explodeAt = Time.time + fuseSeconds;
+                if (float.IsPositiveInfinity(explodeAt))
+                {
+                    explodeAt = Time.time + fuseSeconds;
+                    AudioManager.Instance?.Play(GameSound.BombFuse);
+                }
                 if (warning != null) warning.transform.position = body.position;
                 return;
             }
             spent = true;
+            AudioManager.Instance?.Play(GameSound.RockImpact);
             collision.collider.GetComponentInParent<PlayerHealth>()?.TakeDamage(damage);
             Destroy(gameObject);
         }
         private void Explode()
         {
             spent = true;
+            AudioManager.Instance?.Play(GameSound.BombExplosion);
             var filter = new ContactFilter2D { useTriggers = false };
             int count = Physics2D.OverlapCircle(body.position, explosionRadius, filter, hits);
             PlayerHealth damagedPlayer = null;

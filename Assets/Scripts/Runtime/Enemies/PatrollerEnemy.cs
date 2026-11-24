@@ -73,6 +73,7 @@ namespace Zhuzbai.Platformer
                     }
                     break;
                 case State.Strike:
+                    AudioManager.Instance?.Play(GameSound.PatrollerAttack);
                     if (CanStrike()) perception.Player.TakeDamage(damage);
                     SetState(State.Cooldown);
                     break;
@@ -90,6 +91,7 @@ namespace Zhuzbai.Platformer
             {
                 stateTimer = Mathf.Clamp(windUpSeconds, 0.3f, 0.8f);
                 windUpFrame = Time.frameCount;
+                AudioManager.Instance?.Play(GameSound.PatrollerWindup);
             }
             else if (next == State.Cooldown)
                 stateTimer = Mathf.Max(0.1f, cooldownSeconds);

@@ -19,7 +19,7 @@ namespace Zhuzbai.Platformer
             if (IsDead || amount <= 0 || GameMenuController.IsGameplayBlocked) return;
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
-            AudioManager.Instance?.Play(GameSound.Damage);
+            AudioManager.Instance?.Play(IsDead ? GameSound.EnemyDeath : GameSound.Damage);
             if (!IsDead) return;
 
             // Stop movement and collisions immediately, even before Destroy runs.

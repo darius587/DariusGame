@@ -8,6 +8,7 @@ namespace Zhuzbai.Platformer
         private LevelSession session;
         private SpriteRenderer visual;
         private Color unlockedColor;
+        private bool wasUnlocked;
         private void Start()
         {
             session = FindAnyObjectByType<LevelSession>();
@@ -16,7 +17,12 @@ namespace Zhuzbai.Platformer
         }
         private void Update()
         {
-            if (visual != null && session != null) visual.color = session.GateUnlocked ? unlockedColor : new Color(0.45f, 0.45f, 0.55f);
+            if (session == null || session.Definition == null) return;
+            bool unlocked = session.GateUnlocked;
+            if (unlocked && !wasUnlocked && !session.Definition.CoinsOptional)
+                AudioManager.Instance?.Play(GameSound.GateUnlock);
+            wasUnlocked = unlocked;
+            if (visual != null) visual.color = unlocked ? unlockedColor : new Color(0.45f, 0.45f, 0.55f);
         }
         private void OnTriggerEnter2D(Collider2D other)
         {

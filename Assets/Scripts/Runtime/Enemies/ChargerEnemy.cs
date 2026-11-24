@@ -102,6 +102,7 @@ namespace Zhuzbai.Platformer
             {
                 chargeDirection = facing;
                 windUpFrame = Time.frameCount;
+                AudioManager.Instance?.Play(GameSound.ChargerWindup);
                 hitDuringCharge = false;
             }
             if (dashDirectionIndicator != null)
@@ -164,6 +165,7 @@ namespace Zhuzbai.Platformer
             float travel = ChargeTravel(chargeDirection, Mathf.Min(stateTimer, Time.fixedDeltaTime));
             if (travel <= 0) return false;
 
+            if (!dashMoving) AudioManager.Instance?.Play(GameSound.ChargerAttack);
             dashMoving = true;
             body.MovePosition(body.position + Vector2.right * (chargeDirection * travel));
             return true;

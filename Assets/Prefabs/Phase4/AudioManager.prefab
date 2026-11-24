@@ -41,7 +41,7 @@ AudioSource:
   m_GameObject: {fileID: 2255249811206646931}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6086935393952118228, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: afb1389b6f75df14a8abf39521c888af, type: 3}
   m_PlayOnAwake: 0
@@ -51,7 +51,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 32
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -170,7 +170,7 @@ AudioSource:
   m_GameObject: {fileID: 3279193938852157851}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -718045032060844694, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -180,7 +180,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 24
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -292,6 +292,7 @@ Transform:
   - {fileID: 6477056169194063109}
   - {fileID: 2718087258229109852}
   - {fileID: 8524097559892739302}
+  - {fileID: 7343082649823032033}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8089070464272328425
@@ -313,17 +314,169 @@ MonoBehaviour:
   arenaMusic: {fileID: 8300000, guid: a9703da69b612114fa797ed338a6d90f, type: 3}
   gameOver: {fileID: 8300000, guid: 1fe20ed598f144c4aae208a4da6a9712, type: 3}
   win: {fileID: 8300000, guid: c032a6e135e198e419e457428f03c75c, type: 3}
-  footsteps: {fileID: 0}
+  footsteps: {fileID: 8300000, guid: f54580ebf69d4764cab6aee7211808f4, type: 3}
   coin: {fileID: 8300000, guid: 9ca213fd40221df49847ab8c156ccaf0, type: 3}
   jump: {fileID: 8300000, guid: 32b5cd4b5a3e05f4b98ff5fd74b9695c, type: 3}
   fall: {fileID: 8300000, guid: b8824be821e9eae4b87d8420e7b0bd7d, type: 3}
   shoot: {fileID: 8300000, guid: 0a5110b102f0e3e42984ab44acec5405, type: 3}
   damage: {fileID: 8300000, guid: b8824be821e9eae4b87d8420e7b0bd7d, type: 3}
-  click: {fileID: 0}
+  click: {fileID: 8300000, guid: 63dd076402d863c4ca29da110d405333, type: 3}
   musicSource: {fileID: 656579099154243378}
   effectsSource: {fileID: 705895514220262771}
   uiSource: {fileID: 7687980081209558186}
   footstepsSource: {fileID: 2742434551119611714}
+  mixer: {fileID: 24100000, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
+  alternateMusicSource: {fileID: 4542078855523699403}
+  gameplayCues:
+  - {fileID: 8300000, guid: 5865d2474029e4c48891cf3bbf89b36e, type: 3}
+  - {fileID: 8300000, guid: fcc13a51a5f57fa4ba2bb4fd3f116e18, type: 3}
+  - {fileID: 8300000, guid: 7d794cc7a174a304ab995a3bd3107288, type: 3}
+  - {fileID: 8300000, guid: e9a18fb83df0ba94380ee4256aeba074, type: 3}
+  - {fileID: 8300000, guid: 5d36237b7918ecd4084bf3acadf1da47, type: 3}
+  - {fileID: 8300000, guid: 9176254a375799a4088a6b16a1e49ca1, type: 3}
+  - {fileID: 8300000, guid: dfabc2d8c86535e438c8baa6a9c16463, type: 3}
+  - {fileID: 8300000, guid: 467adaf999d903c468724c6d871a2cda, type: 3}
+  - {fileID: 8300000, guid: 67c62fd41a6e0d64abe8d736b2041337, type: 3}
+  - {fileID: 8300000, guid: 0307210bd50604844b676626a500cc1a, type: 3}
+  - {fileID: 8300000, guid: 22b22fe106aac134babb3f1fa8a6736a, type: 3}
+  - {fileID: 8300000, guid: 9fa663fca5626264689dfa55bd6953fe, type: 3}
+  - {fileID: 8300000, guid: ef307f24aa3968a4e9f9232b33dee061, type: 3}
+  - {fileID: 8300000, guid: 3c5af4cf70890ee4784474258d4f8d6f, type: 3}
+  - {fileID: 8300000, guid: 28f48dfd0f5ac5d40902d668252b1ab6, type: 3}
+  - {fileID: 8300000, guid: 8e9f72ff3df805b4ab92b3cbde1c30db, type: 3}
+  - {fileID: 8300000, guid: 7e2a40a9392ffef4e8acdcd4ad81a78f, type: 3}
+  - {fileID: 8300000, guid: 6953797adecc6c3478687db695479ea4, type: 3}
+  - {fileID: 8300000, guid: 615ab03641cf23542902d262df76fbf0, type: 3}
+  - {fileID: 8300000, guid: ea3742336cfa465ea999f51e0a48cd47, type: 3}
+--- !u!1 &5109126264254033595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7343082649823032033}
+  - component: {fileID: 4542078855523699403}
+  m_Layer: 0
+  m_Name: alternate Music Channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7343082649823032033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5109126264254033595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1358372714379369503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &4542078855523699403
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5109126264254033595}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6086935393952118228, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 32
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6138539309744031252
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,9 +518,9 @@ AudioSource:
   m_GameObject: {fileID: 6138539309744031252}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -201839442290986244, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: f54580ebf69d4764cab6aee7211808f4, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -375,7 +528,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 160
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -494,7 +647,7 @@ AudioSource:
   m_GameObject: {fileID: 6697379392324772048}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -201839442290986244, guid: b5b614bb8c557ef45a877b1a3f454f90, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -504,7 +657,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 48
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500

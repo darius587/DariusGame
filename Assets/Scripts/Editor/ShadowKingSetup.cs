@@ -25,7 +25,7 @@ namespace Zhuzbai.Platformer.Editor
         private const string AnimationFolder = "Assets/Animations/ShadowKing/";
         private const string BossPrefab = "Assets/Prefabs/Boss/ShadowKing.prefab";
         private const string OrbPrefab = "Assets/Prefabs/Boss/ShadowOrb.prefab";
-        private const string Victory = "Assets/Audio/SFX/ShadowKingVictory.wav";
+        private const string Victory = "Assets/Audio/WinSound.mp3";
         private static readonly string[] BuildOrder = { U.Menu, U.Level, "Assets/Scenes/Level2.unity", Source, ScenePath };
         public static bool IsInstalled => File.Exists(ScenePath);
         private static Material Material => AssetDatabase.LoadAssetAtPath<Material>("Assets/Sprites/Foundation/PixelUnlit.mat");
@@ -72,10 +72,7 @@ namespace Zhuzbai.Platformer.Editor
                 importer.filterMode = FilterMode.Point; importer.mipmapEnabled = false; importer.textureCompression = TextureImporterCompression.Uncompressed; importer.alphaIsTransparency = true;
                 var settings = new TextureImporterSettings(); importer.ReadTextureSettings(settings); settings.spriteAlignment = (int)SpriteAlignment.Center; settings.spriteMeshType = SpriteMeshType.FullRect; importer.SetTextureSettings(settings); importer.SaveAndReimport();
             }
-            Require(File.Exists(Victory), "Missing supplied victory WAV. Run Tools/generate_shadow_king_art.py.");
-            AssetDatabase.ImportAsset(Victory, ImportAssetOptions.ForceSynchronousImport);
-            var audioImporter = (AudioImporter)AssetImporter.GetAtPath(Victory);
-            var audio = audioImporter.defaultSampleSettings; audio.loadType = AudioClipLoadType.DecompressOnLoad; audio.compressionFormat = AudioCompressionFormat.PCM; audioImporter.defaultSampleSettings = audio; audioImporter.SaveAndReimport();
+            Require(File.Exists(Victory), "Missing victory audio: " + Victory);
             EnsureAnimations(); EnsurePrefabs();
         }
         private static void EnsureAnimations()
@@ -244,7 +241,7 @@ namespace Zhuzbai.Platformer.Editor
                 var controller = ((Animator)data.FindProperty("animator").objectReferenceValue).runtimeAnimatorController as AnimatorController;
                 Require(controller != null && new[] { "Idle", "Attack", "Damage", "Death" }.All(name => controller.layers[0].stateMachine.states.Any(s => s.state.name == name && s.state.motion != null)), "Boss animation states missing.");
                 Require(U.All<GameMenuController>(scene).Length == 1 && U.All<AudioManager>(scene).Length == 1 && U.All<MultiDeviceControlsPanel>(scene).Length == 1 && U.All<EventSystem>(scene).Length == 1, "Missing/duplicate shared systems.");
-                Require(U.All<AudioManager>(scene).Single().GetComponentsInChildren<AudioSource>(true).Length == 4 && U.All<GameplayAudioBridge>(scene).Length == 1 && U.All<FoundationHud>(scene).Length == 1 && U.All<CameraFollow2D>(scene).Length == 1, "Missing/duplicate HUD, camera or audio channels/bridge.");
+                Require(U.All<AudioManager>(scene).Single().GetComponentsInChildren<AudioSource>(true).Length == 5 && U.All<GameplayAudioBridge>(scene).Length == 1 && U.All<FoundationHud>(scene).Length == 1 && U.All<CameraFollow2D>(scene).Length == 1, "Missing/duplicate HUD, camera or audio channels/bridge.");
                 var controls = U.All<MultiDeviceControlsPanel>(scene).Single(); var controlData = new SerializedObject(controls);
                 var stick = controlData.FindProperty("stick").objectReferenceValue as SafeOnScreenStick; var jump = controlData.FindProperty("jump").objectReferenceValue as SafeOnScreenButton; var fire = controlData.FindProperty("fire").objectReferenceValue as SafeOnScreenButton;
                 Require(stick != null && stick.controlPath == "<Gamepad>/leftStick" && jump != null && jump.controlPath == "<Gamepad>/buttonSouth" && fire != null && fire.controlPath == "<Gamepad>/buttonWest", "Mobile control paths/references missing.");
