@@ -24,11 +24,7 @@ namespace Zhuzbai.Platformer
             var size = new Vector2Int(Screen.width, Screen.height);
             if (area != lastSafeArea || size != lastScreen)
             {
-                Vector2 min = area.min;
-                Vector2 max = area.max;
-                panel.anchorMin = new Vector2(min.x / size.x, min.y / size.y);
-                panel.anchorMax = new Vector2(max.x / size.x, max.y / size.y);
-                panel.offsetMin = panel.offsetMax = Vector2.zero;
+                MenuSafeArea.ApplyAnchors(panel, area, size);
                 lastSafeArea = area;
                 lastScreen = size;
             }
