@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f579e236131ede4f9f1280b4271359f, type: 3}
+  m_Name: GameFeelSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.GameFeelSettings
+  particles:
+  - {fileID: 5856561480367545154, guid: 8212ba7a743c88b41acdf0d94dab3d35, type: 3}
+  - {fileID: 8243746515545266639, guid: 71544569157c2c344b4539564d4d694e, type: 3}
+  - {fileID: 2491843510482128389, guid: 9b22e8d407c80644abffcb7eb07735ef, type: 3}
+  - {fileID: 8702833729917840414, guid: f232a0b297d5bbd428a162cf80174d46, type: 3}
+  - {fileID: 5925866469948451393, guid: 93444d69c308b39489d31f9eb296489a, type: 3}
+  - {fileID: 1985791831867944802, guid: 8c84883f409d6be4e896be702999cd62, type: 3}
+  - {fileID: 421385037811643977, guid: 25f151e6a6ed6d347b37baf94dbf0390, type: 3}
+  - {fileID: 6616322960724956027, guid: dfe34fd7d44751b45b417d74c3f1bca7, type: 3}
+  - {fileID: 2685253957166884074, guid: f5ba17ff0c71a2b47970a5b1f54abc4e, type: 3}
+  - {fileID: 2352020353285383865, guid: e8d6fd9a4082b10418a0632f0996cd61, type: 3}
+  activeBurstLimit: 12
+  flashSeconds: 0.08
+  hitStopSeconds: 0.05
+  bossHitStopSeconds: 0.065
+  shakeSeconds: 0.18
+  shakeAmplitude: 0.07
+  rockShakeSeconds: 0.15
+  rockShakeAmplitude: 0.045
+  bossShakeSeconds: 0.26
+  bossShakeAmplitude: 0.16
+  completionPresentationSeconds: 0.5

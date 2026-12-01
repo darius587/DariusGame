@@ -45,3 +45,15 @@
 25.11.2026 — I discovered that the main menu buttons and gameplay HUD behaved differently in Game View and Device Simulator. With AI assistance, I fixed invalid safe-area calculations while preserving the original UI design and mobile screen support.
 
 25.11.2026 — I noticed that the Shooter's charging sound was too long and overlapped when I dodged attacks. I asked Codex to shorten the sound from 9.888 to 0.600 seconds and manage charging audio separately for each Shooter. I kept the original attack timing and gameplay balance.
+
+## Week 13 — Juice Pass
+
+28.11.2026 — I asked ChatGPT and Codex to improve the game feel by adding particle effects for enemy hits, enemy deaths, player damage, coin collection, jumping, landing, boss defeat, and level completion. I decided to keep the original pixel-art style and gameplay balance while making visual feedback more noticeable.
+
+28.11.2026 — I decided to add a Shader Graph hit flash, camera shake, and 0.05-second hit stop to improve combat feedback. I also added URP Bloom, Color Adjustments, and Vignette effects while maintaining gameplay readability. A Juice ON/OFF toggle and an FPS counter were added for visual comparison and performance testing.
+
+29.11.2026 — During gameplay testing, I noticed corrupted characters in ShadowKing's attack warnings. I asked Codex to fix the text using standard ASCII punctuation. The warnings were corrected to "ENERGY SHOT - DODGE!" and "LOW WAVE - JUMP!" without changing the boss mechanics.
+
+30.11.2026 — I noticed that rocks and bombs were missing visual feedback. I decided to add dust and stone debris for rock impacts, and sparks, smoke, and a brief flash for bomb explosions. I also integrated camera shake and hit stop where appropriate while preserving the original damage, audio, and gameplay mechanics.
+
+01.12.2026 — During gameplay testing, I discovered that the level completion particles were hidden by the victory panel. With AI assistance, I fixed particle sorting and added a 0.5-second celebration before displaying the victory panel. I decided to freeze gameplay during the celebration to prevent damage and repeated completion events while preserving progression saves and victory audio. With Juice OFF, the victory panel appears immediately.

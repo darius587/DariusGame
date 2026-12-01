@@ -31,9 +31,11 @@ namespace Zhuzbai.Platformer
         private void OnTriggerStay2D(Collider2D other) => TryFinish(other);
         private void TryFinish(Collider2D other)
         {
-            if (other.GetComponentInParent<PlayerFoundation>() == null) return;
-            var health = other.GetComponentInParent<PlayerHealth>();
-            if (session != null && health != null && !health.IsDead && !GameMenuController.IsGameplayBlocked) session.Complete();
+            var player = other.GetComponentInParent<PlayerFoundation>();
+            if (player == null) return;
+            var health = player.GetComponent<PlayerHealth>();
+            if (session != null && health != null && !health.IsDead && !GameMenuController.IsGameplayBlocked)
+                session.Complete(Vector2.Lerp(player.transform.position, transform.position, 0.5f));
         }
     }
 }

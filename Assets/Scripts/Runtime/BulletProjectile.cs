@@ -31,10 +31,16 @@ namespace Zhuzbai.Platformer
             spent = true;
             AudioManager.Instance?.Play(GameSound.BulletImpact);
             var boss = collision.collider.GetComponentInParent<ShadowKingHealth>();
-            if (boss != null) boss.TryTakeBulletHit(this);
-            var enemy = collision.collider.GetComponentInParent<PatrolEnemy>();
-            if (enemy != null) enemy.TakeHit(Damage);
-            else if (boss == null) collision.collider.GetComponentInParent<EnemyHealth>()?.TakeDamage(Damage);
+            var patrol = collision.collider.GetComponentInParent<PatrolEnemy>();
+            bool accepted = boss != null ? boss.TryTakeBulletHit(this) :
+                patrol != null ? patrol.TakeHit(Damage) :
+                collision.collider.GetComponentInParent<EnemyHealth>()?.TakeDamage(Damage) == true;
+            if (accepted && GameFeelDirector.Active != null)
+            {
+                var contact = collision.contactCount > 0 ? collision.GetContact(0) : default;
+                Vector2 position = collision.contactCount > 0 ? contact.point : transform.position;
+                GameFeelDirector.Active.Emit(GameplayEffect.BulletImpact, position, contact.normal);
+            }
             Destroy(gameObject);
         }
     }

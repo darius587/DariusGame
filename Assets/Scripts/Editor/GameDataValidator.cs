@@ -186,7 +186,7 @@ namespace Zhuzbai.Platformer.Editor
         }
 
         // Redirect file tests into a disposable project folder; never touch a player's save.
-        private static void VerifySaves()
+        internal static void VerifySaves()
         {
             string folder = Path.GetFullPath("Logs/SaveSystemTests");
             Directory.CreateDirectory(folder);

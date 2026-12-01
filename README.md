@@ -177,6 +177,29 @@ The player's original firing sound remains unchanged.
 
 Gameplay scripts request sound effects through the shared audio system. AudioManager manages audio playback and routes sounds through the Unity Audio Mixer.
 
+## Gameplay Feedback
+
+The game features particle effects for enemy hits, enemy defeats, player damage, coin collection, jumping, landing, boss defeat, and level completion. Enemies briefly flash on surviving hits using a Shader Graph material. Strong impacts trigger camera shake and a short 0.05-second hit stop. Gameplay cameras use subtle URP Bloom, Color Adjustments, and Vignette effects to enhance the visual experience while maintaining gameplay readability.
+
+In Desert Canyon, falling rocks produce dust and stone debris on impact, with a small camera shake when they damage the player. In Dark Castle, bombs release orange and yellow sparks, gray smoke, and a brief local flash when they explode. Nonfatal explosion damage also triggers camera shake and hit stop.
+
+With Juice ON, reaching an unlocked exit gate triggers a golden particle burst around the player and gate for approximately 0.5 seconds before displaying the victory panel. ShadowKing's defeat uses the same celebration after his death animation. With Juice OFF, the result panel appears immediately.
+
+The **JUICE ON/OFF** switch at the bottom of the gameplay screen allows players to compare gameplay with and without the additional visual effects. The switch defaults to ON at launch and retains its state across levels during the current session. Existing gameplay mechanics, damage, audio, and progression remain unchanged.
+
+An adjacent FPS counter updates twice per second and supports performance monitoring on Windows and Android.
+
+### Testing and Performance
+
+- Open **MainMenu** in Unity and enter Play Mode.
+- Compare combat, jumping, coin collection, hazard impacts, and level completion with Juice ON and OFF.
+- Verify that pause, resume, retry, and level transitions work correctly.
+- Use **Tools → Zhuzbai → Game Feel → Validate Gameplay Feedback** to validate the gameplay feedback setup.
+- Use the **Android Profiling** build profile to generate a development APK with Profiler support.
+- Test performance on a physical Android device with Juice ON, targeting at least 30 FPS.
+
+Unity compilation, Editor regression tests, and Play Mode tests passed across all three campaign levels, the Enemy AI Arena, and ShadowKing's boss fight. Physical Android device performance testing remains pending.
+
 ## Controls
 
 ### PC

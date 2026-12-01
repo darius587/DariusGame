@@ -53,7 +53,16 @@ namespace Zhuzbai.Platformer
             }
             spent = true;
             AudioManager.Instance?.Play(GameSound.RockImpact);
-            collision.collider.GetComponentInParent<PlayerHealth>()?.TakeDamage(damage);
+            var health = collision.collider.GetComponentInParent<PlayerHealth>();
+            bool damaged = health != null && health.TryTakeHazardDamage(damage);
+            if (GameFeelDirector.Active is { } feedback)
+            {
+                var contact = collision.contactCount > 0 ? collision.GetContact(0) : default;
+                Vector2 position = collision.contactCount > 0 ? contact.point + contact.normal * 0.06f : body.position;
+                bool fatal = damaged && health.IsDead;
+                feedback.Emit(GameplayEffect.RockImpact, position, contact.normal, outcome: fatal);
+                if (damaged && !fatal) feedback.ShakeForRockDamage();
+            }
             Destroy(gameObject);
         }
         private void Explode()
@@ -63,12 +72,19 @@ namespace Zhuzbai.Platformer
             var filter = new ContactFilter2D { useTriggers = false };
             int count = Physics2D.OverlapCircle(body.position, explosionRadius, filter, hits);
             PlayerHealth damagedPlayer = null;
+            PlayerHealth acceptedPlayer = null;
             for (int i = 0; i < count; i++)
             {
                 var health = hits[i].GetComponentInParent<PlayerHealth>();
                 if (health == null || health == damagedPlayer) continue;
                 damagedPlayer = health;
-                health.TakeDamage(damage);
+                if (health.TryTakeHazardDamage(damage)) acceptedPlayer = health;
+            }
+            if (GameFeelDirector.Active is { } feedback)
+            {
+                bool fatal = acceptedPlayer != null && acceptedPlayer.IsDead;
+                feedback.Emit(GameplayEffect.BombExplosion, body.position, outcome: fatal);
+                if (acceptedPlayer != null && !fatal) feedback.Impact();
             }
             if (warning != null)
             {

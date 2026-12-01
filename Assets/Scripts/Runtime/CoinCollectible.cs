@@ -28,6 +28,7 @@ namespace Zhuzbai.Platformer
             if (collected || other.GetComponentInParent<PlayerFoundation>() == null) return;
             collected = true;
             if (session != null) session.CollectCoin(itemData.coinValue, itemData.scoreReward);
+            GameFeelDirector.Active?.Emit(GameplayEffect.CoinPickup, transform.position);
             Collected?.Invoke();
             gameObject.SetActive(false);
         }

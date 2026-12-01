@@ -28,7 +28,7 @@ namespace Zhuzbai.Platformer
             bool walking = player != null && player.isActiveAndEnabled && player.Body != null &&
                 player.IsGrounded && Mathf.Abs(player.Body.linearVelocity.x) > 0.15f &&
                 Mathf.Abs(player.Body.linearVelocity.y) < 0.1f && health != null && health.CurrentHealth > 0 &&
-                !GameMenuController.IsGameplayBlocked && Time.timeScale > 0;
+                !GameMenuController.IsGameplayBlocked;
             AudioManager.Instance?.SetFootsteps(walking);
         }
         private void StopWalking() => AudioManager.Instance?.SetFootsteps(false);

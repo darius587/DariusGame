@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7391533022024673007}
   - component: {fileID: 7068736820773085267}
   - component: {fileID: 735517377240609887}
+  - component: {fileID: 7646180960463888090}
   m_Layer: 0
   m_Name: ShadowKing
   m_TagString: Untagged
@@ -136,6 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc10df2b177b23b47b7426e844466117, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.ShadowKingBoss
+  stats: {fileID: 11400000, guid: ce943b4029824553b6389b8562fde4b3, type: 2}
   animator: {fileID: 7205443447586677284}
   visual: {fileID: 4026099480481184633}
   warning: {fileID: 3128024303020434882}
@@ -144,7 +146,19 @@ MonoBehaviour:
   victorySound: {fileID: 8300000, guid: c032a6e135e198e419e457428f03c75c, type: 3}
   player: {fileID: 0}
   session: {fileID: 0}
-  stats: {fileID: 11400000, guid: ce943b4029824553b6389b8562fde4b3, type: 2}
+--- !u!114 &7646180960463888090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2245942411141627240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd32cf70aab64c4eb8198ef64b0894e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.HitFlash
+  visual: {fileID: 4026099480481184633}
 --- !u!1 &4744665225409916534
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,7 +310,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d198a4675178e9448a9ddc7fa650720a, type: 2}
+  - {fileID: 2100000, guid: 2803d855ac4051747981a1e8e3de4dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

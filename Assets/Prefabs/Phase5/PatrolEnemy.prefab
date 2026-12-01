@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3784323749992630551}
   - component: {fileID: 977374377714553992}
   - component: {fileID: 7230885202755998826}
+  - component: {fileID: 1864188295938919725}
   m_Layer: 0
   m_Name: PatrolEnemy
   m_TagString: Untagged
@@ -61,7 +62,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d198a4675178e9448a9ddc7fa650720a, type: 2}
+  - {fileID: 2100000, guid: 2803d855ac4051747981a1e8e3de4dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -180,7 +181,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4ef2c1af56c19941b873334d765f712, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.PatrolEnemy
+  stats: {fileID: 11400000, guid: cc6cfd81efcd4488a54e344e24a1dfd0, type: 2}
   left: 0
   right: 3
-  hitPoints: 2
-  stats: {fileID: 11400000, guid: cc6cfd81efcd4488a54e344e24a1dfd0, type: 2}
+--- !u!114 &1864188295938919725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067736143167319317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd32cf70aab64c4eb8198ef64b0894e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.HitFlash
+  visual: {fileID: 801917646825385581}

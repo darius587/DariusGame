@@ -36,7 +36,7 @@ namespace Zhuzbai.Platformer
             (!owner.pointer.HasValue || (owner.sourcePress != null && !owner.sourcePress.isPressed));
         public new void OnPointerDown(PointerEventData data)
         {
-            if (pointer.HasValue || data == null || data.button != PointerEventData.InputButton.Left || GameMenuController.IsGameplayBlocked || Time.timeScale <= 0) return;
+            if (pointer.HasValue || data == null || data.button != PointerEventData.InputButton.Left || GameMenuController.IsGameplayBlocked) return;
             pointer = data.pointerId;
             if (data is ExtendedPointerEventData extended)
             {

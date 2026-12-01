@@ -21,7 +21,7 @@ namespace Zhuzbai.Platformer
         private void OnApplicationPause(bool value) { if (value) ResetControls(); }
         private void LateUpdate()
         {
-            bool next = focused && !GameMenuController.IsGameplayBlocked && Time.timeScale > 0;
+            bool next = focused && !GameMenuController.IsGameplayBlocked;
             if (!next && available) ResetControls();
             available = next;
             group.alpha = next ? 1 : 0; group.interactable = next; group.blocksRaycasts = next;

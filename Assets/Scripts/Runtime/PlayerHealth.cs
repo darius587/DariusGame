@@ -43,12 +43,20 @@ namespace Zhuzbai.Platformer
             ApplyDamage(amount, false, true);
         }
 
-        private bool ApplyDamage(int amount, bool bypassInvulnerability, bool damageSound)
+        internal bool TryTakeHazardDamage(int amount) => ApplyDamage(amount, false, true, useStandardImpact: false);
+
+        private bool ApplyDamage(int amount, bool bypassInvulnerability, bool damageSound, bool useStandardImpact = true)
         {
             if (IsDead || amount <= 0 || (!bypassInvulnerability && (GameMenuController.IsGameplayBlocked || Time.time < nextDamageTime))) return false;
             nextDamageTime = Time.time + invulnerabilitySeconds;
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
-            if (damageSound) Damaged?.Invoke();
+            if (damageSound)
+            {
+                var feedback = GameFeelDirector.Active;
+                feedback?.Emit(GameplayEffect.PlayerDamage, transform.position, outcome: IsDead);
+                if (!IsDead && useStandardImpact) feedback?.Impact();
+                Damaged?.Invoke();
+            }
             Changed?.Invoke(CurrentHealth);
             if (CurrentHealth == 0)
             {
@@ -63,7 +71,7 @@ namespace Zhuzbai.Platformer
 
         public bool HandleAbyssFall(Action<PlayerHealth> acceptedFall = null)
         {
-            if (IsDead || lastAbyssFrame == Time.frameCount) return false;
+            if (IsDead || GameMenuController.IsGameplayBlocked || lastAbyssFrame == Time.frameCount) return false;
             lastAbyssFrame = Time.frameCount;
             acceptedFall?.Invoke(this); // Existing fall audio plays before a fatal fall pauses SFX.
             ApplyDamage(stats.playerHealth_abyssDamage, true, false);

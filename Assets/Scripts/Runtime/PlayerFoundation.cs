@@ -51,6 +51,7 @@ namespace Zhuzbai.Platformer
         public Transform ProjectileOrigin => projectileOrigin;
         public Rigidbody2D Body => body;
         public int Facing => facing;
+        public Vector2 FeetPosition => groundCheck != null ? groundCheck.position : transform.position;
 
         private void OnDrawGizmosSelected()
         {
@@ -81,7 +82,7 @@ namespace Zhuzbai.Platformer
         {
             if (!gameplayInputBlocked && value.isPressed) jumpRequested = true;
         }
-        private bool CanFire => isActiveAndEnabled && applicationFocused && !applicationPaused && !gameplayInputBlocked && !GameMenuController.IsGameplayBlocked && !health.IsDead && Time.timeScale > 0;
+        private bool CanFire => isActiveAndEnabled && applicationFocused && !applicationPaused && !gameplayInputBlocked && !GameMenuController.IsGameplayBlocked && !health.IsDead;
 
         private void RefreshFireInput()
         {
@@ -98,7 +99,7 @@ namespace Zhuzbai.Platformer
                 if (!allowed || overUi) acceptedFirePresses.Remove(control);
                 if (allowed && acceptedFirePresses.Contains(control)) fireHeld = true;
             }
-            if (fireHeld && Time.time >= nextFireTime) Fire();
+            if (fireHeld && Time.timeScale > 0 && Time.time >= nextFireTime) Fire();
         }
         private void OnEnable()
         {
