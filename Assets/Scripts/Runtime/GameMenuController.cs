@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 namespace Zhuzbai.Platformer
 {
     public enum MenuCommand { Play, Settings, Controls, Quit, Resume, MainMenu, Back, Pause, HowToPlay, Retry, NextLevel, Replay, EnemyChallenge, CampaignStage, EnemyAIStage }
-    public enum MenuScreen { Game, Main, Pause, Settings, Controls, HowToPlay, GameOver, Complete, Victory, StageSelection }
+    public enum MenuScreen { Game, Main, Pause, Settings, Controls, HowToPlay, GameOver, Complete, Victory, StageSelection, CompletionPresentation }
 
     public sealed class GameMenuController : MonoBehaviour
     {
@@ -40,28 +40,33 @@ namespace Zhuzbai.Platformer
         private InputActionMap playerMap;
         private bool mapWasEnabled;
         private bool paused;
+        private double hitStopUntil;
+        private double completionUntil;
+        private const double NoHitStop = 0;
         private MenuScreen screen;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() { active = null; IsGameplayBlocked = false; }
-        private void Awake() => active = this;
         private void Start()
         {
-            Time.timeScale = 1;
             progressionMenu = gameObject.AddComponent<ProgressionMenu>();
             progressionMenu.Build(stageSelectionPanel, settingsPanel, this);
             playerMap = playerInput != null ? playerInput.actions.FindActionMap("Player", true) : null;
-            if (gameplayScene && player != null)
-            {
-                health = player.GetComponent<PlayerHealth>();
-                session = FindAnyObjectByType<LevelSession>();
-                health.Died += OnDied;
-                if (session != null) session.Changed += OnSessionChanged;
-            }
             Show(gameplayScene ? MenuScreen.Game : MenuScreen.Main, false);
         }
         private void OnEnable()
         {
+            active = this;
+            IsGameplayBlocked = !gameplayScene || paused;
+            if (progressionMenu != null && playerInput != null)
+                playerMap = playerInput.actions.FindActionMap("Player", true);
+            if (gameplayScene && player != null)
+            {
+                health = player.GetComponent<PlayerHealth>();
+                session = FindAnyObjectByType<LevelSession>();
+                if (health != null) health.Died += OnDied;
+                if (session != null) session.Changed += OnSessionChanged;
+            }
             pauseAction = new InputAction("MenuBack", InputActionType.Button, "<Keyboard>/escape");
             pauseAction.AddBinding("<Gamepad>/start");
             pauseAction.performed += OnPauseAction;
@@ -71,25 +76,65 @@ namespace Zhuzbai.Platformer
         {
             pauseAction?.Dispose();
             pauseAction = null;
+            if (health != null) health.Died -= OnDied;
+            if (session != null) session.Changed -= OnSessionChanged;
+            if (active == this) CancelHitStop();
         }
         private void OnDestroy()
         {
-            if (health != null) health.Died -= OnDied;
-            if (session != null) session.Changed -= OnSessionChanged;
             if (active != this) return;
-            Time.timeScale = 1;
-            IsGameplayBlocked = false;
+            ResetForSceneLoad();
             active = null;
             AudioManager.Instance?.SetGameplayPaused(false);
         }
+        public static void RequestHitStop(float seconds)
+        {
+            if (active == null || !active.isActiveAndEnabled || IsGameplayBlocked || seconds <= 0) return;
+            active.hitStopUntil = System.Math.Max(active.hitStopUntil, Time.realtimeSinceStartupAsDouble + seconds);
+            active.ApplyTimeScale();
+        }
+
+        public static void CancelHitStop()
+        {
+            if (active == null || active.hitStopUntil == NoHitStop) return;
+            active.hitStopUntil = NoHitStop;
+            active.ApplyTimeScale();
+        }
+
+        public static void ResetForSceneLoad()
+        {
+            if (active != null)
+            {
+                active.paused = false;
+                active.hitStopUntil = NoHitStop;
+                active.completionUntil = 0;
+                active.ApplyTimeScale();
+            }
+            IsGameplayBlocked = false;
+        }
+
+        private void Update()
+        {
+            if (active != this) return;
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (hitStopUntil != NoHitStop && now >= hitStopUntil)
+                CancelHitStop();
+            if (screen == MenuScreen.CompletionPresentation && outcome.HasValue &&
+                (now >= completionUntil || !GameFeelDirector.EffectsEnabled || GameFeelDirector.Active == null))
+                Show(outcome.Value, false);
+        }
+
+        private void ApplyTimeScale() => Time.timeScale = paused || hitStopUntil != NoHitStop ? 0 : 1;
         private void OnPauseAction(InputAction.CallbackContext context)
         {
+            if (screen == MenuScreen.CompletionPresentation) return;
             AudioManager.Instance?.Play(GameSound.Click);
             if (screen == MenuScreen.Game && gameplayScene) Execute(MenuCommand.Pause);
             else Execute(MenuCommand.Back);
         }
         public void Execute(MenuCommand command)
         {
+            if (screen == MenuScreen.CompletionPresentation) return;
             if (progressionMenu != null && progressionMenu.ConfirmationOpen)
             {
                 if (command == MenuCommand.Back) progressionMenu.CloseConfirmation();
@@ -147,24 +192,36 @@ namespace Zhuzbai.Platformer
         {
             if (!session.Completed || (health != null && health.IsDead)) return;
             if (completedCoins != null) completedCoins.text = $"COINS {session.Coins:00}/{session.TotalCoins:00}";
-            Finish(session.Definition != null && string.IsNullOrEmpty(session.Definition.NextScene) ? MenuScreen.Victory : MenuScreen.Complete);
+            Finish(session.Definition != null && string.IsNullOrEmpty(session.Definition.NextScene) ? MenuScreen.Victory : MenuScreen.Complete,
+                session.CompletionPosition);
         }
-        private void Finish(MenuScreen value)
+        private void Finish(MenuScreen value, Vector2? completionPosition = null)
         {
-            if (!outcome.HasValue)
+            if (outcome.HasValue) return;
+            outcome = value;
+            history.Clear();
+            if (gameObject.scene.name == "EnemyAI" && (value == MenuScreen.Victory || value == MenuScreen.GameOver))
+                AudioManager.Instance?.PlayArenaOutcome(value == MenuScreen.Victory);
+            else if (value == MenuScreen.GameOver) AudioManager.Instance?.PlayGameOver();
+            else if (value == MenuScreen.Complete) AudioManager.Instance?.PlayVictory(null);
+            if (completionPosition is Vector2 position)
             {
-                if (gameObject.scene.name == "EnemyAI" && (value == MenuScreen.Victory || value == MenuScreen.GameOver))
-                    AudioManager.Instance?.PlayArenaOutcome(value == MenuScreen.Victory);
-                else if (value == MenuScreen.GameOver) AudioManager.Instance?.PlayGameOver();
-                else if (value == MenuScreen.Complete) AudioManager.Instance?.PlayVictory(null);
+                float seconds = GameFeelDirector.Active?.PresentCompletion(position) ?? 0;
+                if (seconds > 0)
+                {
+                    completionUntil = Time.realtimeSinceStartupAsDouble + seconds;
+                    Show(MenuScreen.CompletionPresentation, false);
+                    return;
+                }
             }
-            outcome = value; history.Clear(); Show(value, false);
+            Show(value, false);
         }
         private void Show(MenuScreen next, bool remember = true)
         {
             if (next == MenuScreen.Game && outcome.HasValue) next = outcome.Value;
             if (remember && next != screen) history.Push(screen);
             screen = next;
+            bool presentingCompletion = next == MenuScreen.CompletionPresentation;
             if (mainPanel != null) mainPanel.SetActive(next == MenuScreen.Main);
             if (stageSelectionPanel != null) stageSelectionPanel.SetActive(next == MenuScreen.StageSelection);
             if (pausePanel != null) pausePanel.SetActive(next == MenuScreen.Pause);
@@ -174,8 +231,8 @@ namespace Zhuzbai.Platformer
             if (gameOverPanel != null) gameOverPanel.SetActive(next == MenuScreen.GameOver);
             if (levelCompletePanel != null) levelCompletePanel.SetActive(next == MenuScreen.Complete);
             if (victoryPanel != null) victoryPanel.SetActive(next == MenuScreen.Victory);
-            if (modalShade != null) modalShade.SetActive(next != MenuScreen.Game);
-            if (topButtons != null) topButtons.SetActive(gameplayScene);
+            if (modalShade != null) modalShade.SetActive(next != MenuScreen.Game && !presentingCompletion);
+            if (topButtons != null) topButtons.SetActive(gameplayScene && !presentingCompletion);
             bool block = gameplayScene && next != MenuScreen.Game;
             if (block != paused)
             {
@@ -190,7 +247,8 @@ namespace Zhuzbai.Platformer
                 AudioManager.Instance?.SetGameplayPaused(block);
             }
             IsGameplayBlocked = !gameplayScene || block;
-            Time.timeScale = block ? 0 : 1;
+            if (outcome.HasValue && !presentingCompletion) GameFeelDirector.Active?.EndGameplay();
+            ApplyTimeScale();
             GameObject panel = next switch { MenuScreen.Main => mainPanel, MenuScreen.StageSelection => stageSelectionPanel, MenuScreen.Pause => pausePanel,
                 MenuScreen.Settings => settingsPanel, MenuScreen.Controls => controlsPanel, MenuScreen.HowToPlay => howToPlayPanel,
                 MenuScreen.GameOver => gameOverPanel, MenuScreen.Complete => levelCompletePanel, MenuScreen.Victory => victoryPanel, _ => null };
@@ -211,7 +269,7 @@ namespace Zhuzbai.Platformer
                 Debug.LogError($"Scene {sceneName} is not in the active Build Profile. Run Apply Main Menu and Game UI.");
                 return;
             }
-            Time.timeScale = 1;
+            ResetForSceneLoad();
             SaveManager.Instance.Save();
             AudioManager.Instance?.SetGameplayPaused(false);
             SceneManager.LoadScene(sceneName, LoadSceneMode.Single);

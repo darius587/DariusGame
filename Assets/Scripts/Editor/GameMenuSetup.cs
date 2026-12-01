@@ -17,6 +17,7 @@ namespace Zhuzbai.Platformer.Editor
     {
         private const string SettingsPrefab = "Assets/Prefabs/Phase4/SettingsPanel.prefab";
         private const string ControlsPrefab = "Assets/Prefabs/Phase4/ControlsPanel.prefab";
+        private const float CanvasHeightMatch = 1;
         private static readonly Color PanelColor = new Color32(20, 34, 57, 246);
         private static readonly Color Gold = new Color32(255, 211, 103, 255);
         private static Font Font => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -152,7 +153,7 @@ namespace Zhuzbai.Platformer.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.matchWidthOrHeight = CanvasHeightMatch;
             EditorUtility.SetDirty(scaler);
         }
         private static void ConnectEventSystem(Scene scene, GameObject first)
@@ -514,7 +515,7 @@ namespace Zhuzbai.Platformer.Editor
             var canvas = controller.GetComponent<Canvas>();
             var scaler = controller.GetComponent<CanvasScaler>();
             if (canvas == null || canvas.renderMode != RenderMode.ScreenSpaceOverlay || controller.GetComponent<GraphicRaycaster>() == null ||
-                scaler == null || scaler.referenceResolution != new Vector2(1920, 1080) || scaler.matchWidthOrHeight != 0.5f ||
+                scaler == null || scaler.referenceResolution != new Vector2(1920, 1080) || scaler.matchWidthOrHeight != CanvasHeightMatch ||
                 scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize || controller.GetComponentInChildren<MenuSafeArea>(true) == null)
                 throw new InvalidOperationException("Invalid Canvas scale/anchors/safe-area configuration.");
             var actions = controller.GetComponentsInChildren<MenuButtonAction>(true);

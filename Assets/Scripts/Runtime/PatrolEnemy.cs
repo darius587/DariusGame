@@ -13,8 +13,15 @@ namespace Zhuzbai.Platformer
         private int hitPoints;
         private Rigidbody2D body;
         private SpriteRenderer visual;
+        private HitFlash hitFlash;
         private int direction = 1;
-        private void Awake() { hitPoints = stats.patrolEnemy_maximumHealth; body = GetComponent<Rigidbody2D>(); visual = GetComponent<SpriteRenderer>(); }
+        private void Awake()
+        {
+            hitPoints = stats.patrolEnemy_maximumHealth;
+            body = GetComponent<Rigidbody2D>();
+            visual = GetComponent<SpriteRenderer>();
+            hitFlash = GetComponent<HitFlash>();
+        }
         public void Configure(Vector3 position, EnemyStats data)
         {
             if (data != null) stats = data;
@@ -29,12 +36,21 @@ namespace Zhuzbai.Platformer
             body.MovePosition(body.position + Vector2.right * (speed * direction * Time.fixedDeltaTime));
             if (visual != null) visual.flipX = direction < 0;
         }
-        public void TakeHit(int damage)
+        public bool TakeHit(int damage)
         {
-            if (hitPoints <= 0 || damage <= 0) return;
+            if (hitPoints <= 0 || damage <= 0) return false;
             hitPoints = Mathf.Max(0, hitPoints - damage);
             AudioManager.Instance?.Play(hitPoints == 0 ? GameSound.EnemyDeath : GameSound.Damage);
-            if (hitPoints == 0) { gameObject.SetActive(false); Destroy(gameObject); }
+            var feedback = GameFeelDirector.Active;
+            if (hitPoints == 0)
+            {
+                feedback?.Emit(GameplayEffect.EnemyDeath, transform.position, tint: new Color(0.95f, 0.58f, 0.34f));
+                feedback?.Impact();
+                gameObject.SetActive(false);
+                Destroy(gameObject);
+            }
+            else feedback?.Flash(hitFlash);
+            return true;
         }
         private void OnCollisionEnter2D(Collision2D collision) => Hurt(collision.collider);
         private void OnCollisionStay2D(Collision2D collision) => Hurt(collision.collider);

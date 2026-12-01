@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d198a4675178e9448a9ddc7fa650720a, type: 2}
+  - {fileID: 2100000, guid: 2803d855ac4051747981a1e8e3de4dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 948635304070361968}
   - component: {fileID: 2526362547016175424}
   - component: {fileID: 3521978092960102581}
+  - component: {fileID: 4794719235823469165}
   m_Layer: 0
   m_Name: Charger
   m_TagString: Untagged
@@ -217,6 +218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.EnemyHealth
   stats: {fileID: 11400000, guid: d5f8aca8289f489180d2f5d00c34015e, type: 2}
+  deathBurstColor: {r: 0.92, g: 0.48, b: 0.44, a: 1}
 --- !u!114 &2526362547016175424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,6 +231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72035f171c4148c69a6687cd3f27debf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.EnemyPerception2D
+  stats: {fileID: 11400000, guid: d5f8aca8289f489180d2f5d00c34015e, type: 2}
   player: {fileID: 0}
   gameplayCamera: {fileID: 0}
   visual: {fileID: 6935110672091290461}
@@ -236,7 +239,6 @@ MonoBehaviour:
   walls:
     serializedVersion: 2
     m_Bits: 256
-  stats: {fileID: 11400000, guid: d5f8aca8289f489180d2f5d00c34015e, type: 2}
 --- !u!114 &3521978092960102581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,11 +251,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57b9fd66310a401f9fbad7c561d45ca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.ChargerEnemy
+  stats: {fileID: 11400000, guid: d5f8aca8289f489180d2f5d00c34015e, type: 2}
   waypointA: {fileID: 0}
   waypointB: {fileID: 0}
   warningColor: {r: 1, g: 0.21568628, b: 0.21568628, a: 1}
   dashDirectionIndicator: {fileID: 2862091085048026136}
-  stats: {fileID: 11400000, guid: d5f8aca8289f489180d2f5d00c34015e, type: 2}
+--- !u!114 &4794719235823469165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6009510133020592291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd32cf70aab64c4eb8198ef64b0894e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Zhuzbai.Platformer.HitFlash
+  visual: {fileID: 6935110672091290461}
 --- !u!1 &6965800411870177651
 GameObject:
   m_ObjectHideFlags: 0

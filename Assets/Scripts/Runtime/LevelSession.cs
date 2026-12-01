@@ -9,6 +9,7 @@ namespace Zhuzbai.Platformer
         public int TotalCoins { get; private set; }
         public int Score { get; private set; }
         public bool Completed { get; private set; }
+        public Vector2? CompletionPosition { get; private set; }
         public LevelDefinition Definition { get; private set; }
         public bool GateUnlocked => Definition != null && Definition.IsBossLevel ? false :
             (Definition != null && Definition.CoinsOptional) || Coins >= TotalCoins;
@@ -46,17 +47,21 @@ namespace Zhuzbai.Platformer
             Changed?.Invoke();
         }
 
-        public void Complete()
+        public void Complete(Vector2? celebrationPosition = null)
         {
             if (Completed || !GateUnlocked) return;
-            Completed = true;
-            SaveManager.Instance.CompleteLevel(gameObject.scene.name, Definition != null ? Definition.NextScene : null, Coins, Score);
-            Changed?.Invoke();
+            Finish(celebrationPosition);
             Debug.Log("Level complete! Exit gate reached.");
         }
-        public void CompleteBossEncounter(ShadowKingHealth boss)
+        public void CompleteBossEncounter(ShadowKingHealth boss, Vector2? celebrationPosition = null)
         {
             if (Completed || Definition == null || !Definition.IsBossLevel || boss == null || !boss.IsDead) return;
+            Finish(celebrationPosition ?? (Vector2)boss.transform.position);
+        }
+
+        private void Finish(Vector2? position)
+        {
+            CompletionPosition = position;
             Completed = true;
             SaveManager.Instance.CompleteLevel(gameObject.scene.name, Definition != null ? Definition.NextScene : null, Coins, Score);
             Changed?.Invoke();

@@ -43,7 +43,7 @@ namespace Zhuzbai.Platformer
                 float side = player.transform.position.x < transform.position.x ? -1 : 1;
                 Vector2 origin = new Vector2(transform.position.x + side * 1.15f, muzzle.position.y);
                 Vector2 aim = ((Vector2)player.transform.position - origin).normalized;
-                WarningText = wave ? "LOW WAVE вЂ” JUMP!" : "ENERGY SHOT вЂ” DODGE!";
+                WarningText = wave ? "LOW WAVE - JUMP!" : "ENERGY SHOT - DODGE!";
                 warning.gameObject.SetActive(true);
                 AudioManager.Instance?.Play(wave ? GameSound.BossWaveWindup : GameSound.BossEnergyWindup);
                 warning.transform.position = origin;
@@ -97,7 +97,7 @@ namespace Zhuzbai.Platformer
             yield return new WaitForSeconds(1.1f);
             if (player == null || player.GetComponent<PlayerHealth>().IsDead) yield break;
             AudioManager.Instance?.PlayVictory(victorySound);
-            session.CompleteBossEncounter(health); // Existing YOU WIN and pause architecture.
+            session.CompleteBossEncounter(health, player.transform.position); // Existing YOU WIN and pause architecture.
         }
         private void ClearProjectiles() { foreach (var shot in projectiles) if (shot != null) shot.Disarm(); projectiles.Clear(); }
         private void OnCollisionEnter2D(Collision2D collision) => Contact(collision.collider);

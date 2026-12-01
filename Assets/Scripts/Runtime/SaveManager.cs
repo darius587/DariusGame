@@ -75,7 +75,7 @@ namespace Zhuzbai.Platformer
             if ((scene.name == "Level2" || scene.name == "Level3" || scene.name == "Level4") && !IsUnlocked(scene.name))
             {
                 Debug.LogWarning("Blocked entry to locked level " + scene.name);
-                Time.timeScale = 1;
+                GameMenuController.ResetForSceneLoad();
                 SceneManager.LoadScene("MainMenu");
             }
         }

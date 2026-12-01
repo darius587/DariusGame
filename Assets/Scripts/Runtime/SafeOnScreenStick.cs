@@ -9,13 +9,13 @@ namespace Zhuzbai.Platformer
         private int? pointer;
         public new void OnPointerDown(PointerEventData data)
         {
-            if (pointer.HasValue || data == null || data.button != PointerEventData.InputButton.Left || GameMenuController.IsGameplayBlocked || Time.timeScale <= 0) return;
+            if (pointer.HasValue || data == null || data.button != PointerEventData.InputButton.Left || GameMenuController.IsGameplayBlocked) return;
             pointer = data.pointerId; base.OnPointerDown(data);
         }
         public new void OnDrag(PointerEventData data)
         {
             if (data == null || pointer != data.pointerId) return;
-            if (GameMenuController.IsGameplayBlocked || Time.timeScale <= 0) { ResetControl(); return; }
+            if (GameMenuController.IsGameplayBlocked) { ResetControl(); return; }
             base.OnDrag(data);
         }
         public new void OnPointerUp(PointerEventData data) { if (data != null && pointer == data.pointerId) ResetControl(); }

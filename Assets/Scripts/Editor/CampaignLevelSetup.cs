@@ -341,8 +341,14 @@ namespace Zhuzbai.Platformer.Editor
                 Require(U.All<PatrolEnemy>(scene).Length>0&&U.All<HazardSpawner>(scene).Length>0,"Missing enemies/hazards in "+scene.name);
                 foreach(var enemy in U.All<PatrolEnemy>(scene))
                 {
-                    var data=new SerializedObject(enemy);
-                    Require(enemy.GetComponent<BoxCollider2D>()!=null&&enemy.GetComponent<Rigidbody2D>().bodyType==RigidbodyType2D.Kinematic&&data.FindProperty("left").floatValue<data.FindProperty("right").floatValue&&data.FindProperty("hitPoints").intValue==(number==3?3:2),"Incorrect enemy patrol/health/physics in "+scene.name);
+                    var data = new SerializedObject(enemy);
+                    var stats = data.FindProperty("stats").objectReferenceValue as EnemyStats;
+                    var enemyBody = enemy.GetComponent<Rigidbody2D>();
+                    Require(enemy.GetComponent<BoxCollider2D>() != null && enemyBody != null &&
+                        enemyBody.bodyType == RigidbodyType2D.Kinematic &&
+                        data.FindProperty("left").floatValue < data.FindProperty("right").floatValue &&
+                        stats != null && stats.patrolEnemy_maximumHealth == (number == 3 ? 3 : 2),
+                        "Incorrect enemy patrol, health or physics in " + scene.name);
                 }
                 foreach(var spawner in U.All<HazardSpawner>(scene)) { var data=new SerializedObject(spawner); var prefab=(FallingProjectile)data.FindProperty("prefab").objectReferenceValue; Require(prefab!=null&&EditorUtility.IsPersistent(prefab),"Missing persistent hazard prefab"); var p=new SerializedObject(prefab); Require(p.FindProperty("damage").intValue==(number==3?2:1)&&p.FindProperty("bomb").boolValue==(number==3)&&prefab.GetComponent<CircleCollider2D>()!=null&&prefab.GetComponent<Rigidbody2D>()!=null,"Incorrect hazard damage/physics"); Require(data.FindProperty("maximumAlive").intValue<=2&&data.FindProperty("interval").floatValue>=2,"Unbounded hazard spawner"); }
             }
