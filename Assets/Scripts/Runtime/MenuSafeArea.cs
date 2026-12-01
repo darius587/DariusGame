@@ -16,9 +16,7 @@ namespace Zhuzbai.Platformer
             if (size.x <= 0 || size.y <= 0) return;
             Rect safe = Screen.safeArea;
             if (safe == previous && size == previousSize) return;
-            rect.anchorMin = new Vector2(safe.xMin / size.x, safe.yMin / size.y);
-            rect.anchorMax = new Vector2(safe.xMax / size.x, safe.yMax / size.y);
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            ApplyAnchors(rect, safe, size);
             if (cornerButtons != null)
             {
                 var position = cornerButtons.anchoredPosition;
@@ -27,6 +25,16 @@ namespace Zhuzbai.Platformer
             }
             previous = safe;
             previousSize = size;
+        }
+
+        internal static void ApplyAnchors(RectTransform target, Rect safe, Vector2Int size)
+        {
+            // A view change can report a safe area from a different screen size.
+            bool fitsScreen = safe.width > 0 && safe.height > 0 &&
+                safe.xMin >= 0 && safe.yMin >= 0 && safe.xMax <= size.x && safe.yMax <= size.y;
+            target.anchorMin = fitsScreen ? new Vector2(safe.xMin / size.x, safe.yMin / size.y) : Vector2.zero;
+            target.anchorMax = fitsScreen ? new Vector2(safe.xMax / size.x, safe.yMax / size.y) : Vector2.one;
+            target.offsetMin = target.offsetMax = Vector2.zero;
         }
     }
 }

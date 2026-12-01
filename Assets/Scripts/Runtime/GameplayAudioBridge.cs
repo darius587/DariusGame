@@ -10,14 +10,14 @@ namespace Zhuzbai.Platformer
         [SerializeField] private FallHazard[] fallZones = System.Array.Empty<FallHazard>();
         private void OnEnable()
         {
-            if (player != null) { player.Jumped += OnJump; player.Fired += OnShot; }
+            if (player != null) { player.Jumped += OnJump; player.Landed += OnLand; player.Fired += OnShot; }
             if (health != null) { health.Damaged += OnDamage; health.Died += StopWalking; }
             foreach (var coin in coins) if (coin != null) coin.Collected += OnCoin;
             foreach (var zone in fallZones) if (zone != null) zone.PlayerFell += OnFall;
         }
         private void OnDisable()
         {
-            if (player != null) { player.Jumped -= OnJump; player.Fired -= OnShot; }
+            if (player != null) { player.Jumped -= OnJump; player.Landed -= OnLand; player.Fired -= OnShot; }
             if (health != null) { health.Damaged -= OnDamage; health.Died -= StopWalking; }
             foreach (var coin in coins) if (coin != null) coin.Collected -= OnCoin;
             foreach (var zone in fallZones) if (zone != null) zone.PlayerFell -= OnFall;
@@ -33,6 +33,7 @@ namespace Zhuzbai.Platformer
         }
         private void StopWalking() => AudioManager.Instance?.SetFootsteps(false);
         private void OnJump() { StopWalking(); AudioManager.Instance?.Play(GameSound.Jump); }
+        private void OnLand() => AudioManager.Instance?.Play(GameSound.Landing);
         private void OnShot() => AudioManager.Instance?.Play(GameSound.Shoot);
         private void OnDamage() { StopWalking(); AudioManager.Instance?.Play(GameSound.Damage, health != null && health.IsDead); }
         private void OnCoin() => AudioManager.Instance?.Play(GameSound.Coin);

@@ -33,7 +33,7 @@ namespace Zhuzbai.Platformer
         {
             if (hitPoints <= 0 || damage <= 0) return;
             hitPoints = Mathf.Max(0, hitPoints - damage);
-            AudioManager.Instance?.Play(GameSound.Damage);
+            AudioManager.Instance?.Play(hitPoints == 0 ? GameSound.EnemyDeath : GameSound.Damage);
             if (hitPoints == 0) { gameObject.SetActive(false); Destroy(gameObject); }
         }
         private void OnCollisionEnter2D(Collision2D collision) => Hurt(collision.collider);

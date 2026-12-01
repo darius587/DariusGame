@@ -45,6 +45,7 @@ namespace Zhuzbai.Platformer
                 Vector2 aim = ((Vector2)player.transform.position - origin).normalized;
                 WarningText = wave ? "LOW WAVE вЂ” JUMP!" : "ENERGY SHOT вЂ” DODGE!";
                 warning.gameObject.SetActive(true);
+                AudioManager.Instance?.Play(wave ? GameSound.BossWaveWindup : GameSound.BossEnergyWindup);
                 warning.transform.position = origin;
                 animator.SetTrigger("Attack");
                 yield return new WaitForSeconds(phase2 ? stats.bossPhase2WindUp : stats.bossWindUp);
@@ -52,32 +53,40 @@ namespace Zhuzbai.Platformer
                 warning.gameObject.SetActive(false); WarningText = "";
                 if (wave)
                 {
+                    bool announced = false;
                     for (int i = 0; i < 2; i++)
                     {
-                        Spawn(new Vector2(origin.x, 0.55f), Vector2.right * (side * stats.bossWaveSpeed));
-                        Spawn(new Vector2(origin.x, 1.25f), Vector2.right * (side * stats.bossWaveSpeed));
+                        bool low = Spawn(new Vector2(origin.x, 0.55f), Vector2.right * (side * stats.bossWaveSpeed));
+                        bool high = Spawn(new Vector2(origin.x, 1.25f), Vector2.right * (side * stats.bossWaveSpeed));
+                        if (!announced && (low || high))
+                        {
+                            AudioManager.Instance?.Play(GameSound.BossWaveAttack);
+                            announced = true;
+                        }
                         yield return new WaitForSeconds(stats.bossWaveInterval);
                     }
                 }
-                else Spawn(origin, aim * (phase2 ? stats.bossPhase2ShotSpeed : stats.bossShotSpeed));
+                else if (Spawn(origin, aim * (phase2 ? stats.bossPhase2ShotSpeed : stats.bossShotSpeed)))
+                    AudioManager.Instance?.Play(GameSound.BossEnergyAttack);
                 yield return new WaitForSeconds(phase2 ? stats.bossPhase2Cooldown : stats.bossCooldown);
             }
         }
-        private void Spawn(Vector2 position, Vector2 velocity)
+        private bool Spawn(Vector2 position, Vector2 velocity)
         {
-            if (!Ready) return;
+            if (!Ready) return false;
             projectiles.RemoveAll(p => p == null);
-            if (projectiles.Count >= stats.bossProjectileLimit) return;
+            if (projectiles.Count >= stats.bossProjectileLimit) return false;
             var shot = Instantiate(projectilePrefab, position, Quaternion.identity);
             shot.Launch(velocity, bodyCollider);
             foreach (var other in projectiles) Physics2D.IgnoreCollision(shot.GetComponent<Collider2D>(), other.GetComponent<Collider2D>());
             projectiles.Add(shot);
-            AudioManager.Instance?.Play(GameSound.Shoot);
+            return true;
         }
         private void OnDamaged() { animator.SetTrigger("Damage"); AudioManager.Instance?.Play(GameSound.Damage); }
         private void OnDefeated()
         {
             StopAllCoroutines(); ClearProjectiles();
+            AudioManager.Instance?.Play(GameSound.EnemyDeath);
             WarningText = "DEFEATED"; warning.gameObject.SetActive(false);
             bodyCollider.enabled = false;
             animator.ResetTrigger("Attack"); animator.ResetTrigger("Damage"); animator.SetTrigger("Death");

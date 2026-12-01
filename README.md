@@ -16,6 +16,14 @@ The player controls a superhero named DariusMan. The main goal is to explore dif
 - Pause menu and settings
 - Mobile joystick and buttons
 - Sound effects and background music
+- Audio Mixer with Master, Music, SFX, and UI groups
+- Smooth music crossfading
+- Persistent Master, Music, and SFX volume settings
+- Normal and Paused audio snapshots
+- Low-pass filter during gameplay pauses
+- Random pitch variation for sound effects
+- Enemy attack warning sounds
+- Dedicated Shooter charging and firing sounds
 - Victory and game-over screens
 - ScriptableObject game balance system
 - Data-driven level configuration
@@ -89,6 +97,86 @@ If the save file is missing or corrupted, the game loads default progress withou
 
 Players can reset their progress through a confirmation panel in the settings menu.
 
+## Audio System
+
+Darius Game uses a persistent AudioManager and Unity Audio Mixer to manage background music, sound effects, and UI sounds.
+
+### Audio Mixer
+
+The Audio Mixer includes the following groups:
+
+- **Master** — Controls overall game volume.
+- **Music** — Controls background music.
+- **SFX** — Controls gameplay sound effects.
+- **UI** — Controls interface sound effects.
+
+### Music
+
+The game uses two AudioSources to create smooth music transitions between scenes.
+
+Music crossfading takes approximately one second. Restarting a level does not restart the music when the same track is already playing.
+
+### Sound Effects
+
+The project contains 32 audio assets: 23 MP3 files and 9 WAV files.
+
+Sound effects include:
+
+- Player jumping
+- Player shooting
+- Player taking damage
+- Player death
+- Coin collection
+- Enemy death
+- Enemy attack warnings
+- Shooter laser charging
+- Shooter laser firing
+- Charger attacks
+- Bomb warning and explosion
+- UI button interactions
+- Victory and game-over sounds
+
+Gameplay sound effects use random pitch variation between 0.92 and 1.08 where appropriate to reduce repetition.
+
+### Audio Snapshots
+
+The Audio Mixer uses two snapshots:
+
+- **Normal** — Standard gameplay audio.
+- **Paused** — Reduces music volume by 6 dB and applies an 800 Hz low-pass filter.
+
+Normal audio is restored when the player resumes the game.
+
+### Audio Settings
+
+Players can adjust Master, Music, and SFX volume through the settings menu.
+
+Volume sliders use logarithmic conversion to provide natural volume adjustment.
+
+Audio settings are saved using PlayerPrefs and restored after restarting the game.
+
+### Shooter Audio
+
+The Shooter uses dedicated charging and firing sounds.
+
+- ShooterWindup.mp3 — 0.600-second charging sound, synchronized with the attack preparation.
+- ShooterLaser.mp3 — 0.200-second laser firing sound.
+
+Each Shooter manages its own charging AudioSource to prevent overlapping sounds when the player dodges or an attack is cancelled.
+
+The player's original firing sound remains unchanged.
+
+### Audio Script Map
+
+| Script | Responsibility |
+|---|---|
+| AudioManager.cs | Manages music playback, sound effects, crossfading, volume settings, and audio snapshots. |
+| ShooterEnemy.cs | Controls Shooter attack preparation, charging audio, and laser firing. |
+| GameMenuController.cs | Handles menu navigation, pause, resume, and settings interactions. |
+| GameAudioSetup.cs | Configures and validates audio assets and mixer routing. |
+
+Gameplay scripts request sound effects through the shared audio system. AudioManager manages audio playback and routes sounds through the Unity Audio Mixer.
+
 ## Controls
 
 ### PC
@@ -113,6 +201,33 @@ Players can reset their progress through a confirmation panel in the settings me
 ## Engine
 
 Unity 6
+## Audio Sources and Licenses
+
+The sound effects used in Darius Game were obtained from Pixabay, Sample Focus, and generated using SFX Engine.
+
+| Source | Website | License |
+|---|---|---|
+| Pixabay | [pixabay.com](https://pixabay.com/sound-effects/) | Pixabay Content License |
+| Sample Focus | [samplefocus.com](https://samplefocus.com/) | Standard Licensing — Royalty Free |
+| SFX Engine | [sfxengine.com](https://sfxengine.com/) | AI-generated audio — license terms require verification |
+
+### Individual Audio Credits
+
+| Audio File | Original Name / Prompt | Author / Creator | Source | License |
+|---|---|---|---|---|
+| BombExplosion.mp3 | 8-Bit Bomb Explosion | Logan Jarema | [Sample Focus](https://samplefocus.com/samples/8-bit-bomb-explosion) | Standard Licensing — Royalty Free |
+| BombWarning.mp3 | sub bass 4 secondsssss | uzerx (Freesound) | [Pixabay](https://pixabay.com/ru/sound-effects/музыкальный-sub-bass-4-secondsssss-6241/) | Pixabay Content License |
+| RockWarning.wav | rock rumble warning game sound | Darius Studio using SFX Engine AI | [SFX Engine](https://sfxengine.com/) | License terms require verification |
+
+### Audio Modifications
+
+- **ShooterLaser.mp3** — Created from ShootSound.mp3 and shortened to 0.200 seconds.
+- **ShooterWindup.mp3** — Shortened from 9.888 seconds to 0.600 seconds with a 25 ms fade-out.
+- **BombExplosion.mp3** — Converted to MP3 and adjusted for gameplay audio balance.
+
+Audio assets are used for gameplay, enemy attacks, environmental hazards, and user interface interactions.
+
+Additional individual audio sources, authors, and license terms require further verification.
 
 ## Developer
 

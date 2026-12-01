@@ -29,6 +29,7 @@ namespace Zhuzbai.Platformer
         {
             if (spent) return;
             spent = true;
+            AudioManager.Instance?.Play(GameSound.BulletImpact);
             var boss = collision.collider.GetComponentInParent<ShadowKingHealth>();
             if (boss != null) boss.TryTakeBulletHit(this);
             var enemy = collision.collider.GetComponentInParent<PatrolEnemy>();

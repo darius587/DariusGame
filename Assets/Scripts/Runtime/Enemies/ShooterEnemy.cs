@@ -28,6 +28,7 @@ namespace Zhuzbai.Platformer
         private float stateTimer;
         private int windUpFrame;
         private int facing = 1;
+        private AudioSource chargeSource;
         private Vector2 Muzzle => body.position + new Vector2(muzzleOffset.x * facing, muzzleOffset.y);
 
         private void Awake()
@@ -104,7 +105,7 @@ namespace Zhuzbai.Platformer
                         Vector3 spawn = new Vector3(origin.x, origin.y, transform.position.z);
                         EnemyProjectile shot = Instantiate(projectilePrefab, spawn, Quaternion.identity);
                         shot.Launch(direction, perception.Walls, perception.Player);
-                        AudioManager.Instance?.Play(GameSound.Shoot);
+                        AudioManager.Instance?.Play(GameSound.ShooterLaser);
                     }
                     SetState(State.Cooldown);
                     break;
@@ -116,6 +117,12 @@ namespace Zhuzbai.Platformer
 
         private void SetState(State next)
         {
+            if (state == State.WindUp && chargeSource != null)
+            {
+                var audio = AudioManager.Instance;
+                if (audio != null) audio.StopShooterCharge(chargeSource);
+                else chargeSource.Stop();
+            }
             state = next;
             stateTimer = next switch
             {
@@ -127,6 +134,8 @@ namespace Zhuzbai.Platformer
             if (next == State.WindUp)
             {
                 windUpFrame = Time.frameCount;
+                var audio = AudioManager.Instance;
+                if (audio != null) chargeSource = audio.PlayShooterCharge(gameObject, chargeSource, stateTimer);
                 UpdateAimWarning();
             }
             if (aimWarning != null) aimWarning.enabled = next == State.WindUp || next == State.Fire;

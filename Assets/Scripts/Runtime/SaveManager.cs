@@ -60,6 +60,7 @@ namespace Zhuzbai.Platformer
             if (!SaveSystem.Delete()) return false;
             Data = new SaveData();
             // Existing audio/display preferences are the only settings this game owns.
+            PlayerPrefs.DeleteKey(AudioManager.MasterKey);
             PlayerPrefs.DeleteKey("Zhuzbai.SfxVolume");
             PlayerPrefs.DeleteKey("Zhuzbai.MusicVolume");
             PlayerPrefs.DeleteKey("Zhuzbai.Fullscreen");

@@ -1,10 +1,18 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 namespace Zhuzbai.Platformer
 {
-    public enum GameSound { Coin, Jump, Fall, Shoot, Damage, Click }
+    public enum GameSound
+    {
+        Coin, Jump, Fall, Shoot, Damage, Click, Landing, PlayerDeath, BulletImpact, GateUnlock,
+        RockWarning, RockImpact, BombWarning, BombFuse, BombExplosion, EnemyDeath,
+        PatrollerWindup, PatrollerAttack, ShooterWindup, ChargerWindup, ChargerAttack,
+        BossEnergyWindup, BossEnergyAttack, BossWaveWindup, BossWaveAttack, ShooterLaser
+    }
 
     [DefaultExecutionOrder(-1000)]
     [DisallowMultipleComponent]
@@ -29,11 +37,23 @@ namespace Zhuzbai.Platformer
         [SerializeField] private AudioSource effectsSource = null;
         [SerializeField] private AudioSource uiSource = null;
         [SerializeField] private AudioSource footstepsSource = null;
+        [SerializeField] private AudioMixer mixer;
+        [SerializeField] private AudioSource alternateMusicSource;
+        [SerializeField] private AudioClip[] gameplayCues;
+        public const string MasterKey = "Zhuzbai.MasterVolume";
+        public float MasterVolume { get; private set; }
         public float SfxVolume { get; private set; }
         public float MusicVolume { get; private set; }
         public bool Fullscreen { get; private set; }
         private bool gameplayPaused;
         private bool arenaOutcomeActive;
+        private AudioSource targetMusic;
+        private AudioClip queuedMusic;
+        private float crossfadeRemaining;
+        private const float MusicGain = 0.65f;
+        private readonly AudioSource[] variedVoices = new AudioSource[6];
+        private readonly HashSet<AudioSource> shooterCharges = new HashSet<AudioSource>();
+        private readonly float[] nextCueTime = new float[Enum.GetValues(typeof(GameSound)).Length];
         private bool walking;
         private bool initialized;
         private const string SfxKey = "Zhuzbai.SfxVolume";
@@ -56,16 +76,21 @@ namespace Zhuzbai.Platformer
             Instance = this;
             DontDestroyOnLoad(gameObject);
             ConfigureAudioSources();
+            MasterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterKey, 1f));
             SfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(SfxKey, 0.8f));
             MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicKey, 0.45f));
             Fullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) != 0;
             if (!Application.isMobilePlatform) Screen.fullScreen = Fullscreen;
-            ApplyVolumes();
-            PlaySceneMusic(SceneManager.GetActiveScene());
-            initialized = true;
+            if (mixer != null) mixer.updateMode = AudioMixerUpdateMode.UnscaledTime;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
+        private void Start()
+        {
+            ApplyVolumes();
+            initialized = true;
+            PlaySceneMusic(SceneManager.GetActiveScene());
+        }
 
         public void ConfigureAudioSources()
         {
@@ -74,13 +99,30 @@ namespace Zhuzbai.Platformer
             effectsSource = ResolveChannel(effectsSource, "effects Channel", false, musicSource);
             uiSource = ResolveChannel(uiSource, "ui Channel", false, musicSource, effectsSource);
             footstepsSource = ResolveChannel(footstepsSource, "footsteps Channel", true, musicSource, effectsSource, uiSource);
+            alternateMusicSource = ResolveChannel(alternateMusicSource, "alternate Music Channel", true,
+                musicSource, effectsSource, uiSource, footstepsSource);
+            Route(musicSource, "Music/Tracks", 32);
+            Route(alternateMusicSource, "Music/Tracks", 32);
+            Route(effectsSource, "SFX", 48);
+            Route(uiSource, "UI", 24);
+            Route(footstepsSource, "SFX", 160);
             if (!Application.isPlaying && musicSource.clip != music) musicSource.clip = music;
             if (footstepsSource.clip != footsteps) footstepsSource.clip = footsteps;
             if (Application.isPlaying && Instance == this && initialized)
             {
                 SetChannelVolumes();
-                if (!hadMusic && !arenaOutcomeActive) PlaySceneMusic(SceneManager.GetActiveScene());
+                if (!hadMusic) PlaySceneMusic(SceneManager.GetActiveScene());
             }
+        }
+
+        private void Route(AudioSource source, string path, int priority)
+        {
+            if (mixer != null)
+            {
+                var groups = mixer.FindMatchingGroups(path);
+                if (groups.Length == 1) source.outputAudioMixerGroup = groups[0];
+            }
+            source.priority = priority;
         }
 
         private AudioSource ResolveChannel(AudioSource current, string channelName, bool loop, params AudioSource[] reserved)
@@ -115,7 +157,7 @@ namespace Zhuzbai.Platformer
 
         private bool SourcesReady => musicSource != null && effectsSource != null && uiSource != null && footstepsSource != null &&
             musicSource != effectsSource && musicSource != uiSource && musicSource != footstepsSource &&
-            effectsSource != uiSource && effectsSource != footstepsSource && uiSource != footstepsSource;
+            effectsSource != uiSource && effectsSource != footstepsSource && uiSource != footstepsSource && alternateMusicSource != null;
         private void EnsureSourcesReady()
         {
             if (!SourcesReady) ConfigureAudioSources();
@@ -126,13 +168,14 @@ namespace Zhuzbai.Platformer
             EnsureSourcesReady();
             SetFootsteps(false);
             effectsSource.Stop();
+            foreach (var voice in variedVoices) if (voice != null) voice.Stop();
             if (arenaOutcomeActive)
             {
                 uiSource.Stop();
                 arenaOutcomeActive = false;
             }
-            gameplayPaused = false;
-            PlaySceneMusic(scene);
+            SetGameplayPaused(false);
+            if (initialized) PlaySceneMusic(scene);
         }
         private void PlaySceneMusic(Scene scene)
         {
@@ -142,13 +185,61 @@ namespace Zhuzbai.Platformer
                 "Level4" => bossMusic,
                 "EnemyAI" => arenaMusic, _ => music
             };
-            if (musicSource.clip == selected && musicSource.isPlaying) return;
-            musicSource.Stop();
-            musicSource.clip = selected;
-            musicSource.loop = true;
-            if (selected != null) musicSource.Play();
-            else Debug.LogError("Missing music for " + scene.name + "; run Setup Game Audio.", this);
+            if (selected == null)
+            {
+                Debug.LogError("Missing music for " + scene.name, this);
+                return;
+            }
+
+            RequestMusic(selected);
         }
+
+        private void RequestMusic(AudioClip selected)
+        {
+            queuedMusic = null;
+            if (targetMusic != null && targetMusic.clip == selected && targetMusic.isPlaying) return;
+            AudioSource incoming;
+            if (musicSource.clip == selected && musicSource.isPlaying) incoming = musicSource;
+            else if (alternateMusicSource.clip == selected && alternateMusicSource.isPlaying) incoming = alternateMusicSource;
+            else if (musicSource.isPlaying && alternateMusicSource.isPlaying)
+            {
+                // Let the outgoing track fade to silence before reusing its source for a third track.
+                queuedMusic = selected;
+                return;
+            }
+            else
+            {
+                incoming = musicSource.isPlaying ? alternateMusicSource : musicSource;
+                incoming.clip = selected;
+                incoming.volume = 0;
+                incoming.Play();
+            }
+
+            targetMusic = incoming;
+            AudioSource outgoing = OtherTrack;
+            if (outgoing.isPlaying) crossfadeRemaining = 1f;
+            else
+            {
+                crossfadeRemaining = 0;
+                incoming.volume = MusicGain;
+            }
+        }
+
+        private AudioSource OtherTrack => targetMusic == musicSource ? alternateMusicSource : musicSource;
+
+        private void Update()
+        {
+            if (crossfadeRemaining <= 0 || targetMusic == null) return;
+            float step = Mathf.Clamp01(Time.unscaledDeltaTime / crossfadeRemaining);
+            var outgoing = OtherTrack;
+            targetMusic.volume = Mathf.Lerp(targetMusic.volume, MusicGain, step);
+            outgoing.volume = Mathf.Lerp(outgoing.volume, 0, step);
+            crossfadeRemaining = Mathf.Max(0, crossfadeRemaining - Time.unscaledDeltaTime);
+            if (crossfadeRemaining > 0) return;
+            outgoing.Stop();
+            if (queuedMusic != null) RequestMusic(queuedMusic);
+        }
+
         public void PlayGameOver()
         {
             EnsureSourcesReady();
@@ -159,7 +250,6 @@ namespace Zhuzbai.Platformer
         {
             EnsureSourcesReady();
             arenaOutcomeActive = true;
-            musicSource.Stop();
             if (won) PlayVictory(null);
             else PlayGameOver();
         }
@@ -175,12 +265,95 @@ namespace Zhuzbai.Platformer
             EnsureSourcesReady();
             AudioClip clip = sound switch {
                 GameSound.Coin => coin, GameSound.Jump => jump, GameSound.Fall => fall,
-                GameSound.Shoot => shoot, GameSound.Damage => damage, _ => click
+                GameSound.Shoot => shoot, GameSound.Damage => damage, GameSound.Click => click,
+                _ => GameplayCue(sound)
             };
-            // Fatal fall/damage tails must finish while the outcome screen pauses gameplay SFX.
-            bool uninterrupted = finishDuringPause && sound != GameSound.Click;
-            if (clip != null) (sound == GameSound.Click || uninterrupted ? uiSource : effectsSource).PlayOneShot(clip, uninterrupted ? 0.7f / 0.45f : 1);
+            if (clip == null) return;
+
+            // Keep attack telegraphs recognizable. Rate limit only repetitive feedback.
+            bool vary = !finishDuringPause && (sound is GameSound.Shoot or GameSound.ShooterLaser or GameSound.Coin or GameSound.Jump
+                or GameSound.Landing or GameSound.BulletImpact or GameSound.RockImpact or GameSound.Damage);
+            if ((vary && sound != GameSound.ShooterLaser) || sound == GameSound.Click)
+            {
+                int key = (int)sound;
+                if (Time.unscaledTime < nextCueTime[key]) return;
+                nextCueTime[key] = Time.unscaledTime + (sound == GameSound.Click ? 0.06f : 0.045f);
+            }
+
+            if (sound == GameSound.Click || finishDuringPause)
+                uiSource.PlayOneShot(clip, finishDuringPause ? 0.9f : 0.75f);
+            else if (vary)
+                PlayVaried(clip);
+            else
+            {
+                // The warning rises through its tail, and the explosion peaks near full scale.
+                float gain = sound switch
+                {
+                    GameSound.BombWarning => 0.30f,
+                    GameSound.BombExplosion => 0.60f,
+                    _ => 1f
+                };
+                effectsSource.PlayOneShot(clip, gain);
+            }
         }
+
+        private AudioClip GameplayCue(GameSound sound)
+        {
+            int index = (int)sound - (int)GameSound.Landing;
+            return gameplayCues != null && index >= 0 && index < gameplayCues.Length ? gameplayCues[index] : null;
+        }
+
+        internal AudioSource PlayShooterCharge(GameObject owner, AudioSource source, float windupSeconds)
+        {
+            AudioClip clip = GameplayCue(GameSound.ShooterWindup);
+            if (gameplayPaused || clip == null) return source;
+
+            EnsureSourcesReady();
+            if (source == null)
+            {
+                source = owner.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.outputAudioMixerGroup = effectsSource.outputAudioMixerGroup;
+                source.priority = effectsSource.priority;
+            }
+
+            source.Stop();
+            source.clip = clip;
+            source.volume = effectsSource.volume;
+            // Match the current windup without random pitch extending the warning.
+            source.pitch = clip.length / windupSeconds;
+            shooterCharges.Add(source);
+            source.Play();
+            return source;
+        }
+
+        internal void StopShooterCharge(AudioSource source)
+        {
+            source.Stop();
+            shooterCharges.Remove(source);
+        }
+
+        private void PlayVaried(AudioClip clip)
+        {
+            for (int i = 0; i < variedVoices.Length; i++)
+            {
+                var voice = variedVoices[i];
+                if (voice == null)
+                {
+                    voice = ResolveChannel(null, "SFX voice " + (i + 1), false);
+                    Route(voice, "SFX", 96);
+                    voice.volume = 0.7f;
+                    variedVoices[i] = voice;
+                }
+                if (voice.isPlaying) continue;
+
+                // Each voice holds its pitch until it is free again.
+                voice.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+                voice.PlayOneShot(clip);
+                return;
+            }
+        }
+
         public void SetFootsteps(bool playing)
         {
             EnsureSourcesReady();
@@ -203,14 +376,34 @@ namespace Zhuzbai.Platformer
             gameplayPaused = paused;
             if (paused) { SetFootsteps(false); effectsSource.Pause(); }
             else effectsSource.UnPause();
+            foreach (var voice in variedVoices)
+            {
+                if (voice == null) continue;
+                if (paused) voice.Pause();
+                else voice.UnPause();
+            }
+            foreach (var charge in shooterCharges)
+            {
+                if (charge == null) continue;
+                if (paused) charge.Pause();
+                else charge.UnPause();
+            }
+            if (mixer != null) mixer.FindSnapshot(paused ? "Paused" : "Normal")?.TransitionTo(0.3f);
         }
+        public void SetMasterVolume(float value)
+        {
+            MasterVolume = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(MasterKey, MasterVolume);
+            ApplyVolumes();
+            PlayerPrefs.Save();
+        }
+
         public void SetSfxVolume(float value)
         {
             SfxVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(SfxKey, SfxVolume);
             ApplyVolumes();
             PlayerPrefs.Save();
-            SaveManager.Instance?.Save();
         }
         public void SetMusicVolume(float value)
         {
@@ -218,7 +411,6 @@ namespace Zhuzbai.Platformer
             PlayerPrefs.SetFloat(MusicKey, MusicVolume);
             ApplyVolumes();
             PlayerPrefs.Save();
-            SaveManager.Instance?.Save();
         }
         public void SetFullscreen(bool value)
         {
@@ -226,10 +418,10 @@ namespace Zhuzbai.Platformer
             if (!Application.isMobilePlatform) Screen.fullScreen = value;
             PlayerPrefs.SetInt(FullscreenKey, value ? 1 : 0);
             PlayerPrefs.Save();
-            SaveManager.Instance?.Save();
         }
         public void ResetSavedSettings()
         {
+            MasterVolume = 1f;
             SfxVolume = 0.8f;
             MusicVolume = 0.45f;
             Fullscreen = !Application.isMobilePlatform;
@@ -243,13 +435,17 @@ namespace Zhuzbai.Platformer
         }
         private void SetChannelVolumes()
         {
-            musicSource.volume = MusicVolume * 0.65f;
-            effectsSource.volume = SfxVolume * 0.7f;
-            uiSource.volume = SfxVolume * 0.45f;
-            footstepsSource.volume = SfxVolume * 0.16f;
+            if (mixer != null)
+            {
+                mixer.SetFloat("MasterVol", ToDecibels(MasterVolume));
+                mixer.SetFloat("MusicVol", ToDecibels(MusicVolume));
+                mixer.SetFloat("SFXVol", ToDecibels(SfxVolume));
+            }
+            effectsSource.volume = 0.7f;
+            uiSource.volume = SfxVolume * 0.65f;
+            footstepsSource.volume = 0.23f;
         }
-        private void OnApplicationPause(bool paused) { if (paused) PlayerPrefs.Save();
-            SaveManager.Instance?.Save(); }
-        private void OnApplicationQuit() { PlayerPrefs.Save(); SaveManager.Instance?.Save(); }
+
+        private static float ToDecibels(float value) => Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;
     }
 }

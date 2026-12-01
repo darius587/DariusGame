@@ -203,6 +203,7 @@ namespace Zhuzbai.Platformer.Editor
                     U.Reference(panel, "sfxSlider", sfx); U.Reference(panel, "musicSlider", music);
                     U.Reference(panel, "fullscreen", toggle); U.Reference(panel, "sfxValue", sfxValue); U.Reference(panel, "musicValue", musicValue);
                     MakeButton(root, "Back", "BACK", -610, MenuCommand.Back, null);
+                    ConfigureMasterVolume(panel);
                 }
                 else
                 {
@@ -215,6 +216,23 @@ namespace Zhuzbai.Platformer.Editor
             }
             finally { UnityEngine.Object.DestroyImmediate(root.gameObject); }
         }
+        internal static void ConfigureMasterVolume(AudioSettingsPanel panel)
+        {
+            var root = (RectTransform)panel.transform;
+            if (root.Find("Master Slider") != null) return;
+            Label(root, "Master Label", "MASTER VOLUME", new Vector2(-40, -114), new Vector2(560, 42), 26, Color.white);
+            var slider = MakeSlider(root, "Master", -166);
+            var value = Label(root, "Master Percent", "100%", new Vector2(270, -114), new Vector2(100, 42), 26, Gold);
+            U.Reference(panel, "masterSlider", slider);
+            U.Reference(panel, "masterValue", value);
+            foreach (var row in new[] { ("SFX Label", -230f), ("SFX Percent", -230f), ("SFX Slider", -282f),
+                ("Music Label", -346f), ("Music Percent", -346f), ("Music Slider", -398f), ("Fullscreen", -490f) })
+            {
+                if (root.Find(row.Item1) is RectTransform rect)
+                    rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, row.Item2);
+            }
+        }
+
         private static Slider MakeSlider(RectTransform parent, string name, float y)
         {
             var rect = Rect(parent, name + " Slider");
@@ -511,12 +529,12 @@ namespace Zhuzbai.Platformer.Editor
             var settings = controller.GetComponentsInChildren<AudioSettingsPanel>(true);
             if (settings.Length != 1) throw new InvalidOperationException("Expected one settings panel per scene.");
             var settingsData = new SerializedObject(settings[0]);
-            foreach (string field in new[] { "sfxSlider", "musicSlider", "fullscreen", "sfxValue", "musicValue" })
+            foreach (string field in new[] { "masterSlider", "sfxSlider", "musicSlider", "fullscreen", "masterValue", "sfxValue", "musicValue" })
                 if (settingsData.FindProperty(field).objectReferenceValue == null) throw new InvalidOperationException("Missing setting: " + field);
-            var sfx = settingsData.FindProperty("sfxSlider").objectReferenceValue as Slider;
-            var music = settingsData.FindProperty("musicSlider").objectReferenceValue as Slider;
-            if (sfx == music || sfx.minValue != 0 || sfx.maxValue != 1 || music.minValue != 0 || music.maxValue != 1)
-                throw new InvalidOperationException("SFX and music must have distinct 0-100% sliders.");
+            var sliders = new[] { "masterSlider", "musicSlider", "sfxSlider" }
+                .Select(field => (Slider)settingsData.FindProperty(field).objectReferenceValue).ToArray();
+            if (sliders.Distinct().Count() != 3 || sliders.Any(slider => slider.minValue != 0 || slider.maxValue != 1))
+                throw new InvalidOperationException("Master, music and SFX must have distinct 0-100% sliders.");
             if (gameplay)
             {
                 if (U.All<PixelNumberDisplay>(scene).Length != 2 || U.All<FoundationHud>(scene).Length != 1 ||

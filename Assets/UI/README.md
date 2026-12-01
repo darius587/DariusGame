@@ -65,3 +65,14 @@ Apply saves the updated `Assets/Scenes/MainLevel.unity`. Existing
 
 Source compilation can be checked independently; actual Canvas layout and gameplay verification
 require running Apply and the Play Mode checks in Unity.
+
+### Switching between mouse and simulated touch
+
+Use the Game/Simulator selector in a single Play Mode view. Close any separate
+Simulator tab before testing mouse input in Game View. A separate Simulator
+tab can consume mouse input for touch simulation even while Game View is selected.
+Select Simulator when testing the on-screen controls with simulated touch.
+
+The menu and HUD validate the reported safe area against the current view
+dimensions. Both use full-screen anchors while the reported rectangle is invalid
+and apply the device insets once the rectangle fits the current view.

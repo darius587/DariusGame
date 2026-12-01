@@ -43,6 +43,8 @@ namespace Zhuzbai.Platformer
         private bool applicationPaused;
         private Vector2 platformVelocity;
         public event Action Jumped;
+        public event Action Landed;
+        private bool observedGroundState;
         public event Action Fired;
         public event Action InputReset;
         public bool IsGrounded { get; private set; }
@@ -163,6 +165,7 @@ namespace Zhuzbai.Platformer
         {
             ClearInput();
             IsGrounded = false;
+            observedGroundState = false;
             platformVelocity = Vector2.zero;
         }
 
@@ -191,7 +194,10 @@ namespace Zhuzbai.Platformer
         private void FixedUpdate()
         {
             if (gameplayInputBlocked || health.IsDead) return;
+            bool wasGrounded = IsGrounded;
             UpdateGrounded();
+            if (observedGroundState && !wasGrounded && IsGrounded) Landed?.Invoke();
+            observedGroundState = true;
             Vector2 velocity = body.linearVelocity;
             velocity.x = moveInput.x * moveSpeed + platformVelocity.x;
             if (IsGrounded) velocity.y = platformVelocity.y;

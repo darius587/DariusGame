@@ -87,7 +87,10 @@ namespace Zhuzbai.Platformer
             var menuAction = button.GetComponent<MenuButtonAction>();
             if (menuAction != null) { menuAction.enabled = false; Destroy(menuAction); }
             button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(action);
+            button.onClick.AddListener(() => {
+                AudioManager.Instance?.Play(GameSound.Click);
+                action();
+            });
             ((RectTransform)button.transform).anchoredPosition = new Vector2(0, y);
             button.GetComponentInChildren<Text>(true).text = label;
             button.gameObject.SetActive(true);

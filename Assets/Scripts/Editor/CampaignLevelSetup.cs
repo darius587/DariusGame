@@ -358,8 +358,8 @@ namespace Zhuzbai.Platformer.Editor
         {
             var managers=U.All<AudioManager>(scene); Require(managers.Length==1,"Expected one AudioManager in "+scene.name);
             var manager=managers[0]; var data=new SerializedObject(manager);
-            var sources=new[]{"musicSource","effectsSource","uiSource","footstepsSource"}.Select(field=>data.FindProperty(field).objectReferenceValue as AudioSource).ToArray();
-            Require(sources.All(s=>s!=null&&s.enabled&&!s.playOnAwake&&s.spatialBlend==0)&&sources.Distinct().Count()==4&&manager.GetComponentsInChildren<AudioSource>(true).Length==4,"Missing, duplicate or incorrectly configured audio sources in "+scene.name);
+            var sources=new[]{"musicSource","effectsSource","uiSource","footstepsSource","alternateMusicSource"}.Select(field=>data.FindProperty(field).objectReferenceValue as AudioSource).ToArray();
+            Require(sources.All(s=>s!=null&&s.enabled&&!s.playOnAwake&&s.spatialBlend==0)&&sources.Distinct().Count()==5&&manager.GetComponentsInChildren<AudioSource>(true).Length==5,"Missing, duplicate or incorrectly configured audio sources in "+scene.name);
             foreach(string field in new[]{"music","footsteps","coin","jump","fall","shoot","damage","click"})Require(data.FindProperty(field).objectReferenceValue!=null,"Missing audio clip "+field+" in "+scene.name);
         }
 
