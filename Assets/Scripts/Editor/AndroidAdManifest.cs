@@ -14,6 +14,13 @@ namespace Zhuzbai.Platformer.Editor
         public void OnPostGenerateGradleAndroidProject(string path)
         {
             string manifestPath = Path.Combine(path, "src", "main", "AndroidManifest.xml");
+            if (!File.Exists(manifestPath))
+                manifestPath = Path.Combine(path, "unityLibrary", "src", "main", "AndroidManifest.xml");
+            if (!File.Exists(manifestPath))
+            {
+                Debug.LogWarning("Check hardware acceleration in the Android banner host manifest.");
+                return;
+            }
             var manifest = XDocument.Load(manifestPath, LoadOptions.PreserveWhitespace);
             XNamespace android = "http://schemas.android.com/apk/res/android";
             var activity = manifest.Descendants("activity").FirstOrDefault(element =>
