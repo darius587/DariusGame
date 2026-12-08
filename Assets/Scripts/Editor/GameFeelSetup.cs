@@ -473,7 +473,7 @@ namespace Zhuzbai.Platformer.Editor
         {
             Validate();
             Directory.CreateDirectory("build");
-            const string output = "build/DariusGame-Profiling.apk";
+            const string output = "build/DariusGame-Pooled-Profiling.apk";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),

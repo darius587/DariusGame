@@ -60,6 +60,18 @@ sysinfo.txt
 # Builds
 *.apk
 *.aab
+*.keystore
+*.keystore.meta
+*.jks
+*.jks.meta
+*.p12
+*.pfx
+*.pkcs12
+*.key
+keystore.properties
+signing.properties
+signing.local.*
+/ProfilerCaptures/
 *.unitypackage
 *.unitypackage.meta
 *.app
