@@ -14,10 +14,12 @@ namespace Zhuzbai.Platformer
             var goals = transform.Find("Goals");
             if (goals != null && definition != null)
                 goals.GetComponent<Text>().text = definition.IsBossLevel ?
-                    "1. Hit SHADOW KING with 15 green energy blasts.\n\n2. Dodge warned shots. Jump over low waves in Phase 2.\n\n3. You have 3 HP. Death restarts this boss fight.\n\n4. Defeat the king to win. No coins or gate required." :
+                    "Hit Shadow King with 15 energy blasts. Dodge aimed shots and jump over low waves in Phase 2. Retry restarts the fight. An available rewarded ad can revive you once." :
+                    definition.Data != null && definition.Data.sceneName == "EnemyAI" ?
+                    "Collect all three coins to open the exit. Break the Shooter's line of sight behind cover. Jump over the Charger or use the raised route." :
                     definition.CoinsOptional ?
-                    "1. Reach the exit gate to finish the level, even with zero coins.\n\n2. Coins are optional. Collect them to improve your score and total coins.\n\n3. You have 3 HP. Avoid falls, enemies, rocks and bombs.\n\n4. Complete all four levels to win." :
-                    "1. Collect all coins to unlock the exit gate.\n\n2. Reach the unlocked gate to finish the level.\n\n3. You have 3 HP. Avoid falls, enemies, rocks and bombs.\n\n4. Complete all four levels to win.";
+                    "Reach the exit to finish the level. Collect optional coins to improve your score. Avoid falls, enemies, rocks, and bombs." :
+                    "Collect the required coins and reach the unlocked exit.";
         }
     }
 }

@@ -33,6 +33,11 @@ The player controls a superhero named DariusMan. The main goal is to explore dif
 - Locked and unlocked levels
 - Reset Progress with confirmation
 - Persistent game settings
+- Google AdMob test advertisements
+- Rewarded player revival
+- English, Russian, and Kazakh localization
+- Object Pooling for player projectiles
+- Custom game icon and Android Adaptive Icons
 
 ## Game Stages
 
@@ -198,7 +203,27 @@ An adjacent FPS counter updates twice per second and supports performance monito
 - Use the **Android Profiling** build profile to generate a development APK with Profiler support.
 - Test performance on a physical Android device with Juice ON, targeting at least 30 FPS.
 
-Unity compilation, Editor regression tests, and Play Mode tests passed across all three campaign levels, the Enemy AI Arena, and ShadowKing's boss fight. Physical Android device performance testing remains pending.
+Unity compilation, Editor regression tests, and Play Mode tests passed across all three campaign levels, the Enemy AI Arena, and ShadowKing's boss fight. Android performance profiling has been performed on a Samsung Galaxy A54.
+
+## Advertising System
+
+The game integrates Google AdMob using official test ad IDs.
+
+- **Banner Ads** — Displayed in the main menu and stage selection.
+- **Rewarded Ads** — Restore one heart after the reward callback, once per level attempt.
+- **Interstitial Ads** — Displayed between levels with a minimum cooldown of 180 seconds.
+
+## Localization
+
+The game supports English, Russian, and Kazakh. Players can change the interface language in the settings menu. The selected language is saved between sessions. TextMeshPro fonts support Cyrillic and Kazakh characters.
+
+## Performance Optimization
+
+Unity Object Pooling is used to reuse player projectiles instead of repeatedly creating and destroying them, reducing unnecessary memory allocations. Unity Profiler is used to monitor performance.
+
+## Android Release
+
+The game uses a custom DariusMan icon and Android Adaptive Icons. Android version 1.1.0 (version code 2) is configured with IL2CPP and ARM64.
 
 ## Controls
 

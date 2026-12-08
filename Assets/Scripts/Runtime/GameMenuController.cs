@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Zhuzbai.Platformer
 {
@@ -44,6 +44,12 @@ namespace Zhuzbai.Platformer
         private double completionUntil;
         private const double NoHitStop = 0;
         private MenuScreen screen;
+        private Button reviveButton;
+        private Text reviveLabel;
+        private Button privacyOptions;
+        private bool revived;
+        private bool fullScreenRequest;
+        private bool sceneLoadRequested;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() { active = null; IsGameplayBlocked = false; }
@@ -51,6 +57,8 @@ namespace Zhuzbai.Platformer
         {
             progressionMenu = gameObject.AddComponent<ProgressionMenu>();
             progressionMenu.Build(stageSelectionPanel, settingsPanel, this);
+            AddReleaseControls();
+            ReleaseLanguage.BindScene(gameObject.scene);
             playerMap = playerInput != null ? playerInput.actions.FindActionMap("Player", true) : null;
             Show(gameplayScene ? MenuScreen.Game : MenuScreen.Main, false);
         }
@@ -78,7 +86,11 @@ namespace Zhuzbai.Platformer
             pauseAction = null;
             if (health != null) health.Died -= OnDied;
             if (session != null) session.Changed -= OnSessionChanged;
-            if (active == this) CancelHitStop();
+            if (active == this)
+            {
+                AdService.Instance?.SetBannerAllowed(false);
+                CancelHitStop();
+            }
         }
         private void OnDestroy()
         {
@@ -116,6 +128,22 @@ namespace Zhuzbai.Platformer
         private void Update()
         {
             if (active != this) return;
+            var ads = AdService.Instance;
+            if (reviveButton != null)
+            {
+                bool available = !revived && ads != null && (ads.RewardAvailable || fullScreenRequest);
+                if (reviveButton.gameObject.activeSelf == revived) reviveButton.gameObject.SetActive(!revived);
+                if (reviveButton.interactable != (available && !fullScreenRequest))
+                    reviveButton.interactable = available && !fullScreenRequest;
+                string offer = fullScreenRequest && screen == MenuScreen.GameOver ? "AD IN PROGRESS" :
+                    available ? "WATCH AD TO REVIVE" : "REVIVE UNAVAILABLE";
+                if (reviveLabel != null && reviveLabel.text != offer) reviveLabel.text = offer;
+            }
+            if (privacyOptions != null)
+            {
+                bool required = ads != null && ads.PrivacyOptionsRequired;
+                if (privacyOptions.gameObject.activeSelf != required) privacyOptions.gameObject.SetActive(required);
+            }
             double now = Time.realtimeSinceStartupAsDouble;
             if (hitStopUntil != NoHitStop && now >= hitStopUntil)
                 CancelHitStop();
@@ -134,7 +162,7 @@ namespace Zhuzbai.Platformer
         }
         public void Execute(MenuCommand command)
         {
-            if (screen == MenuScreen.CompletionPresentation) return;
+            if (screen == MenuScreen.CompletionPresentation || fullScreenRequest || sceneLoadRequested) return;
             if (progressionMenu != null && progressionMenu.ConfirmationOpen)
             {
                 if (command == MenuCommand.Back) progressionMenu.CloseConfirmation();
@@ -156,7 +184,7 @@ namespace Zhuzbai.Platformer
                 case MenuCommand.Retry: Load(SceneManager.GetActiveScene().name); break;
                 case MenuCommand.Replay: Load(string.IsNullOrEmpty(replayScene) ? "MainLevel" : replayScene); break;
                 case MenuCommand.NextLevel:
-                    if (session != null && session.Completed && session.Definition != null && !string.IsNullOrEmpty(session.Definition.NextScene)) Load(session.Definition.NextScene);
+                    RequestNextLevel();
                     break;
                 case MenuCommand.Pause: if (gameplayScene) Show(MenuScreen.Pause); break;
                 case MenuCommand.Resume: history.Clear(); Show(outcome ?? MenuScreen.Game, false); break;
@@ -173,20 +201,76 @@ namespace Zhuzbai.Platformer
                     break;
             }
         }
-        private void OnDied()
+        private void OnDied() => Finish(MenuScreen.GameOver);
+
+        private void RequestNextLevel()
         {
-            Finish(MenuScreen.GameOver);
-            if (session != null && session.Definition != null && session.Definition.IsBossLevel)
+            if (screen != MenuScreen.Complete || session == null || !session.Completed || session.Definition == null) return;
+            string next = session.Definition.NextScene;
+            if (string.IsNullOrEmpty(next) || !SaveManager.Instance.IsUnlocked(next) || !Application.CanStreamedLevelBeLoaded(next)) return;
+            SaveManager.Instance.Save();
+            fullScreenRequest = true;
+            void Continue()
             {
-                if (gameOverPanel != null) gameOverPanel.SetActive(false);
-                StartCoroutine(RestartBossLevel());
+                if (this == null || active != this || !fullScreenRequest) return;
+                fullScreenRequest = false;
+                Load(next);
             }
+            if (AdService.Instance != null) AdService.Instance.ShowInterstitial(Continue);
+            else Continue();
         }
-        private IEnumerator RestartBossLevel()
+
+        private void RequestRevive()
         {
-            // Let PlayerHealth finish its death event before unloading the current scene.
-            yield return null;
-            Load(gameObject.scene.name);
+            if (revived || fullScreenRequest || screen != MenuScreen.GameOver || health == null ||
+                !health.IsDead || session == null || session.Completed || AdService.Instance == null) return;
+            var death = health;
+            var scene = gameObject.scene;
+            fullScreenRequest = true;
+            if (!AdService.Instance.ShowRewarded(earned =>
+            {
+                if (this == null || active != this || !fullScreenRequest) return;
+                fullScreenRequest = false;
+                if (!earned || screen != MenuScreen.GameOver || gameObject.scene != scene || health != death ||
+                    !death.IsDead || session.Completed) return;
+                if (!death.Revive()) return;
+                revived = true;
+                if (session.Definition != null && session.Definition.IsBossLevel)
+                    FindAnyObjectByType<ShadowKingBoss>()?.PrepareForRevival();
+                FindAnyObjectByType<CameraFollow2D>()?.Recenter(death.transform.position);
+                AudioManager.Instance?.ResumeAfterGameOver();
+                outcome = null;
+                history.Clear();
+                Show(MenuScreen.Game, false);
+            })) fullScreenRequest = false;
+        }
+
+        private void AddReleaseControls()
+        {
+            if (gameOverPanel != null)
+            {
+                var retry = System.Array.Find(gameOverPanel.GetComponentsInChildren<MenuButtonAction>(true),
+                    item => item.Command == MenuCommand.Retry);
+                if (retry != null)
+                {
+                    var rect = (RectTransform)gameOverPanel.transform;
+                    rect.sizeDelta = new Vector2(rect.sizeDelta.x, Mathf.Max(rect.sizeDelta.y, 590));
+                    var position = ((RectTransform)retry.transform).anchoredPosition;
+                    reviveButton = ProgressionMenu.CopyButton(retry.GetComponent<Button>(), rect, "WATCH AD TO REVIVE", position.y - 216, RequestRevive);
+                    reviveLabel = reviveButton.GetComponentInChildren<Text>(true);
+                    reviveButton.gameObject.SetActive(false);
+                }
+            }
+            if (settingsPanel == null) return;
+            var settings = (RectTransform)settingsPanel.transform;
+            var back = settings.Find("Back").GetComponent<Button>();
+            settings.sizeDelta = new Vector2(settings.sizeDelta.x, 1160);
+            ((RectTransform)back.transform).anchoredPosition = new Vector2(0, -1070);
+            privacyOptions = ProgressionMenu.CopyButton(back, settings, "PRIVACY OPTIONS", -960, () => AdService.Instance?.ShowPrivacyOptions());
+            privacyOptions.gameObject.SetActive(false);
+            var policy = ProgressionMenu.CopyButton(back, settings, "PRIVACY POLICY", -850, ReleaseConfiguration.OpenPrivacyPolicy);
+            policy.interactable = ReleaseConfiguration.HasPrivacyPolicy;
+            ProgressionMenu.CopyButton(back, settings, "LANGUAGE", -740, ReleaseLanguage.SelectNext);
         }
         private void OnSessionChanged()
         {
@@ -221,6 +305,7 @@ namespace Zhuzbai.Platformer
             if (next == MenuScreen.Game && outcome.HasValue) next = outcome.Value;
             if (remember && next != screen) history.Push(screen);
             screen = next;
+            AdService.Instance?.SetBannerAllowed(!gameplayScene && (next == MenuScreen.Main || next == MenuScreen.StageSelection));
             bool presentingCompletion = next == MenuScreen.CompletionPresentation;
             if (mainPanel != null) mainPanel.SetActive(next == MenuScreen.Main);
             if (stageSelectionPanel != null) stageSelectionPanel.SetActive(next == MenuScreen.StageSelection);
@@ -263,6 +348,7 @@ namespace Zhuzbai.Platformer
         public void LoadLevel(string sceneName) => Load(sceneName);
         private void Load(string sceneName)
         {
+            if (sceneLoadRequested) return;
             if (!SaveManager.Instance.IsUnlocked(sceneName)) { Debug.LogWarning("Level is locked: " + sceneName); return; }
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
             {
@@ -270,8 +356,10 @@ namespace Zhuzbai.Platformer
                 return;
             }
             ResetForSceneLoad();
+            AdService.Instance?.SetBannerAllowed(false);
             SaveManager.Instance.Save();
             AudioManager.Instance?.SetGameplayPaused(false);
+            sceneLoadRequested = true;
             SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
         }
     }

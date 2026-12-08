@@ -25,6 +25,7 @@ namespace Zhuzbai.Platformer
         private readonly RaycastHit2D[] muzzleHits = new RaycastHit2D[16];
         private Rigidbody2D body;
         private PlayerHealth health;
+        private PlayerBulletPool bullets;
         private Collider2D ownCollider;
         private Vector2 moveInput;
         private bool jumpRequested;
@@ -69,6 +70,14 @@ namespace Zhuzbai.Platformer
             facing = spriteRenderer != null && spriteRenderer.flipX ? -1 : 1;
             muzzleOffset = projectileOrigin != null ? Mathf.Abs(projectileOrigin.localPosition.x) : 0.55f;
         }
+
+        private void Start()
+        {
+            if (bulletPrefab != null)
+                bullets = new PlayerBulletPool(bulletPrefab, gameObject, fireCooldown);
+        }
+
+        private void OnDestroy() => bullets?.Dispose();
 
         public void OnMove(InputValue value)
         {
@@ -246,7 +255,7 @@ namespace Zhuzbai.Platformer
 
         private void Fire()
         {
-            if (bulletPrefab == null) return;
+            if (bullets == null) return;
             UpdateFacing();
             nextFireTime = Time.time + fireCooldown;
             Vector2 origin = projectileOrigin != null ? projectileOrigin.position : transform.position;
@@ -266,8 +275,7 @@ namespace Zhuzbai.Platformer
                 var hit = muzzleHits[i].collider;
                 if (hit != null && hit.attachedRigidbody != body && !hit.transform.IsChildOf(transform)) return;
             }
-            var bullet = Instantiate(bulletPrefab, origin, Quaternion.identity);
-            bullet.Launch(facing, gameObject);
+            bullets.Fire(origin, facing);
             Fired?.Invoke();
         }
         private void UpdateFacing()

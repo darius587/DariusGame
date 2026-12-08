@@ -52,7 +52,7 @@ namespace Zhuzbai.Platformer
                 settingsGroup = panel.GetComponent<CanvasGroup>();
                 if (settingsGroup == null) settingsGroup = panel.gameObject.AddComponent<CanvasGroup>();
                 resetButton = CopyButton(back, panel, "RESET PROGRESS", -630, () => {
-                    message.text = "Reset all progress and settings?";
+                    message.text = "Reset progress and audio and display settings? Your language will be kept.";
                     confirmation.SetActive(true);
                     settingsGroup.interactable = false;
                     if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(cancelButton.gameObject);
@@ -80,7 +80,7 @@ namespace Zhuzbai.Platformer
             Refresh();
         }
 
-        private static Button CopyButton(Button template, Transform parent, string label, float y, UnityAction action)
+        internal static Button CopyButton(Button template, Transform parent, string label, float y, UnityAction action)
         {
             var button = Instantiate(template, parent);
             button.name = label;

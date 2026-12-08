@@ -253,6 +253,12 @@ namespace Zhuzbai.Platformer
             if (won) PlayVictory(null);
             else PlayGameOver();
         }
+
+        internal void ResumeAfterGameOver()
+        {
+            arenaOutcomeActive = false;
+            if (uiSource != null) uiSource.Stop();
+        }
         private void OnDestroy()
         {
             if (Instance != this) return;

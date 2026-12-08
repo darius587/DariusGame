@@ -27,4 +27,5 @@ EditorBuildSettings:
     path: Assets/Scenes/EnemyAI.unity
     guid: 60006b22dffca2348ba7c71c56a2559a
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: f83763a503229964ab62d1f069ade5ed, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

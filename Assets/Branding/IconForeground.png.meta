@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: aa7497e35f385a64eadbc266e6beef9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7729303343968854358
+    second: IconForeground_0
+  - first:
+      213: -5916418833061989717
+    second: IconForeground_1
+  - first:
+      213: 8043537284580438208
+    second: IconForeground_2
+  - first:
+      213: 8986131869991473418
+    second: IconForeground_3
+  - first:
+      213: -1432596613857455874
+    second: IconForeground_4
+  - first:
+      213: 6878831624911294207
+    second: IconForeground_5
+  - first:
+      213: -4159041378437189038
+    second: IconForeground_6
+  - first:
+      213: -7116183272975747507
+    second: IconForeground_7
+  - first:
+      213: 5539239246661463109
+    second: IconForeground_8
+  - first:
+      213: -5305202974808183440
+    second: IconForeground_9
+  - first:
+      213: 285638821538501147
+    second: IconForeground_10
+  - first:
+      213: 1948868855906142209
+    second: IconForeground_11
+  - first:
+      213: 5532383320323064513
+    second: IconForeground_12
+  - first:
+      213: 4419612495458679635
+    second: IconForeground_13
+  - first:
+      213: -4862570130102604799
+    second: IconForeground_14
+  - first:
+      213: -7951032060380905186
+    second: IconForeground_15
+  - first:
+      213: -5517895597317650590
+    second: IconForeground_16
+  - first:
+      213: -6990877239711608300
+    second: IconForeground_17
+  - first:
+      213: 10313934117960838
+    second: IconForeground_18
+  - first:
+      213: -5428021588609680243
+    second: IconForeground_19
+  - first:
+      213: -3791699397904697817
+    second: IconForeground_20
+  - first:
+      213: -35019254536330843
+    second: IconForeground_21
+  - first:
+      213: 934735750842471498
+    second: IconForeground_22
+  - first:
+      213: -356505794669891503
+    second: IconForeground_23
+  - first:
+      213: -8232106878816009843
+    second: IconForeground_24
+  - first:
+      213: 7499608432139439980
+    second: IconForeground_25
+  - first:
+      213: 6836107049468801532
+    second: IconForeground_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IconForeground_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1297
+        height: 1170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae5f7d6f8ffbb490800000000000000
+      internalID: -7729303343968854358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_1
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 1168
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2b8e8fa68a4eda0800000000000000
+      internalID: -5916418833061989717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_2
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1169
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0f6093b8260af60800000000000000
+      internalID: 8043537284580438208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_3
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 1151
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0198af335725bc70800000000000000
+      internalID: 8986131869991473418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_4
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 1134
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0599c48f46e1ce0800000000000000
+      internalID: -1432596613857455874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_5
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 1055
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe8f80dae4867f50800000000000000
+      internalID: 6878831624911294207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_6
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1008
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252b910e6ed1846c0800000000000000
+      internalID: -4159041378437189038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_7
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 990
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4634b1340d3e3d90800000000000000
+      internalID: -7116183272975747507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_8
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 973
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ca8272fb45fdc40800000000000000
+      internalID: 5539239246661463109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_9
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 801
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d6639a0022066b0800000000000000
+      internalID: -5305202974808183440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_10
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 655
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b121ddbaefac6f300800000000000000
+      internalID: 285638821538501147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_11
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 621
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1088b1e16e5cb0b10800000000000000
+      internalID: 1948868855906142209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_12
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 590
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c207296159f6cc40800000000000000
+      internalID: 5532383320323064513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_13
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 558
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b31b4062e955d30800000000000000
+      internalID: 4419612495458679635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 539
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c2fcbca3ea48cb0800000000000000
+      internalID: -4862570130102604799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_15
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 513
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11014ba77248a190800000000000000
+      internalID: -7951032060380905186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_16
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 521
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2678036703f7c63b0800000000000000
+      internalID: -5517895597317650590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_17
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 485
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41250a2903a6bfe90800000000000000
+      internalID: -6990877239711608300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_18
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 456
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c765be774a42000800000000000000
+      internalID: 10313934117960838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_19
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 477
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8cb4c1cf1bcba4b0800000000000000
+      internalID: -5428021588609680243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_20
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 473
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726f3d4ac7d216bc0800000000000000
+      internalID: -3791699397904697817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 428
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1201d6c26938ff0800000000000000
+      internalID: -35019254536330843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_22
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 444
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44d2d38639d8fc00800000000000000
+      internalID: 934735750842471498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_23
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 430
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150355c5edf6d0bf0800000000000000
+      internalID: -356505794669891503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 366
+        width: 5
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d814f17c86ea1cd80800000000000000
+      internalID: -8232106878816009843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_25
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 0
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f02386226f31860800000000000000
+      internalID: 7499608432139439980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IconForeground_26
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 15
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1b12a642bbede50800000000000000
+      internalID: 6836107049468801532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IconForeground_0: -7729303343968854358
+      IconForeground_1: -5916418833061989717
+      IconForeground_10: 285638821538501147
+      IconForeground_11: 1948868855906142209
+      IconForeground_12: 5532383320323064513
+      IconForeground_13: 4419612495458679635
+      IconForeground_14: -4862570130102604799
+      IconForeground_15: -7951032060380905186
+      IconForeground_16: -5517895597317650590
+      IconForeground_17: -6990877239711608300
+      IconForeground_18: 10313934117960838
+      IconForeground_19: -5428021588609680243
+      IconForeground_2: 8043537284580438208
+      IconForeground_20: -3791699397904697817
+      IconForeground_21: -35019254536330843
+      IconForeground_22: 934735750842471498
+      IconForeground_23: -356505794669891503
+      IconForeground_24: -8232106878816009843
+      IconForeground_25: 7499608432139439980
+      IconForeground_26: 6836107049468801532
+      IconForeground_3: 8986131869991473418
+      IconForeground_4: -1432596613857455874
+      IconForeground_5: 6878831624911294207
+      IconForeground_6: -4159041378437189038
+      IconForeground_7: -7116183272975747507
+      IconForeground_8: 5539239246661463109
+      IconForeground_9: -5305202974808183440
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

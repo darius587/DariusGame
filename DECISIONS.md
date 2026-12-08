@@ -1,5 +1,13 @@
 # Development Decisions — Darius Game
 
+## Android release preparation
+
+- The player projectile pool belongs to the scene and resets launch state on reuse. Boss hit deduplication belongs to each launch so a reused bullet can still deal exactly one hit.
+- Rewarded revival uses 1 HP and keeps the current session. The boss restarts its attack loop after a revive and retains its HP and phase. The supported interstitial placement is Next Level.
+- Language assets use Unity Localization StringTables packaged locally. The chosen locale persists separately from progress and survives Reset Progress. TMP presentation retains the legacy UI references used by scene setup tools.
+- Android release and profiling builds have separate output paths. Release signing is configured by the key owner outside the repository.
+- Unity 6000.6.0f1 enforces Android API 26 as its minimum. The release retains this engine and uses target API 36.
+
 ## Week 10 — Enemy AI
 
 - **Goal:** Implement three different enemy AI behaviors for Stage 2 — Enemy AI Arena.
@@ -57,3 +65,27 @@
 30.11.2026 — I noticed that rocks and bombs were missing visual feedback. I decided to add dust and stone debris for rock impacts, and sparks, smoke, and a brief flash for bomb explosions. I also integrated camera shake and hit stop where appropriate while preserving the original damage, audio, and gameplay mechanics.
 
 01.12.2026 — During gameplay testing, I discovered that the level completion particles were hidden by the victory panel. With AI assistance, I fixed particle sorting and added a 0.5-second celebration before displaying the victory panel. I decided to freeze gameplay during the celebration to prevent damage and repeated completion events while preserving progression saves and victory audio. With Juice OFF, the victory panel appears immediately.
+
+## Week 14 — Monetization and Optimization
+
+04.12.2026 — I asked ChatGPT and Codex to integrate Google AdMob into Darius Game. I decided to use official test ad IDs instead of production advertisements to safely test the advertising system during development.
+
+04.12.2026 — I decided to add rewarded advertisements that allow the player to revive with one heart after losing all health. The reward is granted only after the successful reward callback, and revival is limited to once per level attempt to preserve gameplay balance.
+
+05.12.2026 — I decided to display banner advertisements only in menu screens and interstitial advertisements only between levels. A minimum cooldown of 180 seconds was added to prevent frequent interruptions during gameplay.
+
+05.12.2026 — With Codex assistance, I implemented Object Pooling for player projectiles to reduce repeated object creation and unnecessary memory allocations. I also updated projectile hit detection to ensure that reused bullets correctly damage ShadowKing without changing the original combat mechanics.
+
+08.12.2026 — I tested the advertising system and compared performance before and after optimization on my Samsung Galaxy A54 using Unity Profiler. Selected profiling frames showed a reduction in Instantiate-related GC allocation from 72 bytes to 0 bytes.
+
+## Week 15 — Localization and Release Preparation
+
+06.12.2026 — I asked Codex to implement English, Russian, and Kazakh localization. I decided to integrate language selection into the existing settings menu and save the selected language between game sessions.
+
+07.12.2026 — I decided to validate TextMeshPro font support for Cyrillic and specific Kazakh characters to prevent missing symbols and incorrect text rendering. I tested language switching in Unity while preserving the existing interface design.
+
+07.12.2026 — I configured the Android release settings to use IL2CPP and ARM64. I updated the game version to 1.1.0 and the version code to 2. I kept the minimum Android API at 26 to maintain compatibility with the current Unity version.
+
+08.12.2026 — With ChatGPT assistance, I created a new pixel-art game icon featuring DariusMan. I also created separate foreground and background textures for Android Adaptive Icons to support different Android launcher shapes while maintaining the original visual style.
+
+08.12.2026 — I decided to keep the project documentation organized by removing unnecessary separate Markdown reports and updating README.md and DECISIONS.md. I also kept the release changes in the feature/release-preparation branch to maintain a clear Git development history.

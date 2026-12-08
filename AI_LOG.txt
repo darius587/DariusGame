@@ -1,5 +1,12 @@
 Project: Darius Game
 
+Release preparation assistance
+
+Codex implemented the player projectile pool, reward-gated revival, ad placement
+and consent integration, localization assets, and Android release configuration.
+It also prepared the privacy policy draft, store materials and validation steps.
+See RELEASE_NOTES.md and QA_REPORT.md for verification status and remaining work.
+
 Engine: Unity 6
 
 1. PlayerMovementShootingSetup.cs

@@ -60,6 +60,19 @@ sysinfo.txt
 # Builds
 *.apk
 *.aab
+*.keystore
+*.keystore.meta
+*.jks
+*.jks.meta
+*.p12
+*.pfx
+*.pkcs12
+*.key
+*.pem
+keystore.properties
+signing.properties
+signing.local.*
+/ProfilerCaptures/
 *.unitypackage
 *.unitypackage.meta
 *.app
@@ -69,6 +82,11 @@ crashlytics-build.properties
 
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/Assets/AddressableAssetsData/Android.meta
+/Assets/AddressableAssetsData/link.xml
+/Assets/AddressableAssetsData/link.xml.meta
+/Assets/Resources/PerformanceTestRunInfo.json*
+/Assets/Resources/PerformanceTestRunSettings.json*
 
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta

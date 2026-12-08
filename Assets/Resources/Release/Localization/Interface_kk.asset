@@ -1,0 +1,328 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: "Interface_kk"
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: kk
+  m_SharedData: {fileID: 11400000, guid: c30b5340494459b4a4cd96f4e7b37ee9, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1
+    m_Localized: "DARIUS GAME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2
+    m_Localized: "ШАҒЫН ӘЛЕМ. ҮЛКЕН ШЫТЫРМАН."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3
+    m_Localized: "ЗЕРТТЕ / ЖИНА / ШЫТЫРМАНҒА АТТАН"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4
+    m_Localized: "ОЙНАУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5
+    m_Localized: "ШЫҒУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6
+    m_Localized: "АРТҚА"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7
+    m_Localized: "КЕЗЕҢДІ ТАҢДАУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8
+    m_Localized: "1-КЕЗЕҢ — НАУҚАН"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9
+    m_Localized: "2-КЕЗЕҢ — АРЕНА"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10
+    m_Localized: "ЖАСЫЛ АҢҒАР"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11
+    m_Localized: "ШӨЛ ШАТҚАЛЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12
+    m_Localized: "ҚАРАҢҒЫ ҚАМАЛ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13
+    m_Localized: "КӨЛЕҢКЕ ПАТШАСЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14
+    m_Localized: "КӨЛЕҢКЕ ПАТШАСЫНЫҢ ТАҒЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15
+    m_Localized: "ЖАУЛАР АРЕНАСЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16
+    m_Localized: "{0} — ҚҰЛЫПТАУЛЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17
+    m_Localized: "{0} — АЯҚТАЛДЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18
+    m_Localized: "РЕКОРД {0}    БАРЛЫҚ ТИЫН {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19
+    m_Localized: "БАПТАУЛАР"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20
+    m_Localized: "ТІЛ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21
+    m_Localized: "ҚҰПИЯЛЫЛЫҚ САЯСАТЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22
+    m_Localized: "ҚҰПИЯЛЫЛЫҚ БАПТАУЛАРЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23
+    m_Localized: "ТОЛЫҚ ЭКРАН"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24
+    m_Localized: "ЖАЛПЫ ДЫБЫС"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25
+    m_Localized: "ОЙЫН ДЫБЫСТАРЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26
+    m_Localized: "МУЗЫКА"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27
+    m_Localized: "ІЛГЕРІЛЕУДІ ӨШІРУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28
+    m_Localized: "Ілгерілеуді және дыбыс пен экран баптауларын өшіру керек пе? Таңдалған тіл сақталады."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29
+    m_Localized: "Өшіру сәтсіз аяқталды. Файл рұқсаттарын тексеріп, қайталаңыз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30
+    m_Localized: "ӨШІРУДІ РАСТАУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31
+    m_Localized: "БАС ТАРТУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32
+    m_Localized: "БАСҚАРУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33
+    m_Localized: "ПЕРНЕТАҚТА ЖӘНЕ ТІНТУІР\nA / D немесе бағдаршалар — қозғалу\nБос орын — секіру\nX немесе тінтуірдің сол батырмасы — ату\n\nТЕЛЕФОН\nДжойстик — қозғалу\nСекіру және ату — экран батырмалары\n\nГЕЙМПАД\nСол жақ таяқша / төменгі батырма / сол батырма"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34
+    m_Localized: "ҚОЗҒАЛУ A/D немесе бағдаршалар · СЕКІРУ Бос орын · АТУ X / тінтуірдің сол батырмасы · Геймпад қолданылады"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35
+    m_Localized: "КІДІРІС"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36
+    m_Localized: "ЖАЛҒАСТЫРУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37
+    m_Localized: "БАСТЫ МӘЗІР"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38
+    m_Localized: "ҚАЛАЙ ОЙНАУ КЕРЕК"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39
+    m_Localized: "ТҮСІНІКТІ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40
+    m_Localized: "X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41
+    m_Localized: "ОЙЫН АЯҚТАЛДЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42
+    m_Localized: "ҚАЙТА СЫНАУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43
+    m_Localized: "ЖАРНАМА КӨРІП ТІРІЛУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44
+    m_Localized: "ТІРІЛУ ҚОЛЖЕТІМСІЗ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45
+    m_Localized: "ЖАРНАМА КӨРСЕТІЛУДЕ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46
+    m_Localized: "СІЗ ЖЕҢДІҢІЗ!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47
+    m_Localized: "АРЕНА ТАЗАРТЫЛДЫ!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48
+    m_Localized: "ДЕҢГЕЙ АЯҚТАЛДЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49
+    m_Localized: "ДЕҢГЕЙ АЯҚТАЛДЫ!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50
+    m_Localized: "КЕЛЕСІ ДЕҢГЕЙ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51
+    m_Localized: "ҚАЙТА ОЙНАУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52
+    m_Localized: "СЕКІРУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53
+    m_Localized: "АТУ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54
+    m_Localized: "ТИЫНДАР"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55
+    m_Localized: "{0}-ДЕҢГЕЙ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56
+    m_Localized: "{0}-ДЕҢГЕЙ — {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57
+    m_Localized: "ТИЫНДАР {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58
+    m_Localized: "ТИЫНДАР {0}/{1}    ДЕНСАУЛЫҚ {2}/{3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59
+    m_Localized: "{0} ДҰ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60
+    m_Localized: "{0} КАДР/С"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61
+    m_Localized: "ӘСЕРЛЕР ҚОСУЛЫ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62
+    m_Localized: "ӘСЕРЛЕР ӨШІРУЛІ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63
+    m_Localized: "ҚУАТ ОҒЫ — ЖАЛТАР!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64
+    m_Localized: "АЛАСА ТОЛҚЫН — СЕКІР!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65
+    m_Localized: "ЖЕҢІЛДІ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66
+    m_Localized: "Шығатын жерге жетіңіз. Ұпайды арттыру үшін 8 тиынға дейін жинауға болады."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67
+    m_Localized: "Құлаған тастар мен жаулардан жалтарып, шығатын жерге жетіңіз. 10 тиынға дейін жинауға болады."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68
+    m_Localized: "Бомбалардан сақтанып, қозғалмалы тұғырлармен шығатын жерге жетіңіз. 12 тиынға дейін жинауға болады."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69
+    m_Localized: "Үш тиынды жинап, шығатын жерге жетіңіз. Атқыштан қабырға тасасына жасырынып, жақын шабуылдан тұғырға секіріп құтылыңыз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70
+    m_Localized: "Көлеңке патшасын 15 қуат оғымен жеңіңіз. Оқтардан жалтарып, екінші кезеңдегі толқындардан секіріңіз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71
+    m_Localized: "Көлеңке патшасына 15 қуат оғын тигізіңіз. Көзделген оқтардан жалтарып, екінші кезеңдегі аласа толқындардан секіріңіз. Қайта сынау шайқасты басынан бастайды. Жарнама қолжетімді болса, бір рет тірілуге болады."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72
+    m_Localized: "Шығатын жолды ашу үшін үш тиын жинаңыз. Атқыштан тасаланып, Екпінді жаудан секіріп өтіңіз немесе үстіңгі жолмен айналып өтіңіз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73
+    m_Localized: "Шығатын жерге жетіңіз. Ұпайды арттыру үшін тиын жинаңыз. Құлаудан, жаулардан, тастар мен бомбалардан сақтаныңыз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74
+    m_Localized: "Қажетті тиындарды жинап, ашылған шығу жолына жетіңіз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75
+    m_Localized: "Шығатын жерге жетіңіз. Тиын міндетті емес, бірақ ұпайды арттырады. Құлаудан, жаулардан, тастар мен бомбалардан сақтаныңыз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76
+    m_Localized: "Үш тиын жинаңыз, Атқыштан тасаланып, Екпінді жаудан секіріп өтіңіз немесе үстіңгі жолмен жүріңіз."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77
+    m_Localized: "Қажетті тиындарды жинап, ашылған шығу жолына жетіңіз. Құлаудан, жаулардан, тастар мен бомбалардан сақтаныңыз."
+    m_Metadata:
+      m_Items: []

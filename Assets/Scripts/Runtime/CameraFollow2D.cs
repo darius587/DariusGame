@@ -42,6 +42,14 @@ namespace Zhuzbai.Platformer
 
         private void OnDisable() => ClearShake();
 
+        internal void Recenter(Vector2 focus)
+        {
+            ClearShake();
+            velocity = Vector3.zero;
+            followPosition = DesiredPosition(focus);
+            transform.position = followPosition;
+        }
+
         private Vector2 HorizontalLimits()
         {
             float halfWidth = view.orthographicSize * view.aspect;
