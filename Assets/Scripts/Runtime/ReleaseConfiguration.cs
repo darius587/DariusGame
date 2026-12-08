@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace Zhuzbai.Platformer
 {
     internal static class ReleaseConfiguration
     {
-        private const string PrivacyPolicyUrl = "[PUBLIC_PRIVACY_POLICY_HTTPS_URL]";
+        private const string PrivacyPolicyUrl = "https://darius587.github.io/DariusGame/privacy/";
         internal static bool HasPrivacyPolicy => Uri.TryCreate(PrivacyPolicyUrl, UriKind.Absolute, out var uri) &&
             uri.Scheme == Uri.UriSchemeHttps;
 
@@ -15,3 +15,4 @@ namespace Zhuzbai.Platformer
         }
     }
 }
+
