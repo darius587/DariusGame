@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Zhuzbai.Platformer
@@ -10,7 +9,6 @@ namespace Zhuzbai.Platformer
         [SerializeField] private EnemyStats stats = null;
         public void ApplyStats(EnemyStats data) { if (data != null) stats = data; CurrentHealth = MaximumHealth; }
         public int MaximumHealth => stats.bossMaximumHealth;
-        private readonly HashSet<EntityId> hits = new HashSet<EntityId>();
         private HitFlash hitFlash;
         public int CurrentHealth { get; private set; }
         private void Awake()
@@ -25,7 +23,7 @@ namespace Zhuzbai.Platformer
         public event Action Defeated;
         public bool TryTakeBulletHit(BulletProjectile bullet)
         {
-            if (bullet == null || IsDead || GameMenuController.IsGameplayBlocked || !hits.Add(bullet.GetEntityId())) return false;
+            if (bullet == null || IsDead || GameMenuController.IsGameplayBlocked || !bullet.TryRecordBossHit()) return false;
             int previousPhase = Phase;
             CurrentHealth = Mathf.Max(0, CurrentHealth - bullet.Damage);
             Changed?.Invoke();

@@ -268,12 +268,22 @@ namespace Zhuzbai.Platformer.Editor
             yield return (Func<bool>)(() => SceneManager.GetActiveScene().name == "Level4" && Object.FindAnyObjectByType<ShadowKingHealth>() != null);
             var boss = Object.FindAnyObjectByType<ShadowKingHealth>();
             player = Object.FindAnyObjectByType<PlayerFoundation>();
-            bulletPrefab = Ref<BulletProjectile>(player, "bulletPrefab");
+            var pool = typeof(PlayerFoundation).GetField("bullets", System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic)?.GetValue(player);
+            Require(pool != null, "The boss scene did not initialize the player projectile pool.");
+            var fire = pool.GetType().GetMethod("Fire");
+            var returnBullet = typeof(BulletProjectile).GetMethod("Finish", System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic);
+            BulletProjectile reused = null;
             while (!boss.IsDead)
             {
-                bullet = Object.Instantiate(bulletPrefab, new Vector2(-200, -200), Quaternion.identity);
+                bullet = (BulletProjectile)fire.Invoke(pool, new object[] { new Vector2(-200, -200), 1 });
+                if (reused != null) Require(reused == bullet, "The previous player bullet was not reused.");
                 Require(boss.TryTakeBulletHit(bullet), "A valid boss hit was rejected.");
-                Object.Destroy(bullet.gameObject);
+                Require(!boss.TryTakeBulletHit(bullet), "One projectile launch dealt damage twice.");
+                returnBullet.Invoke(bullet, null);
+                Require(!bullet.gameObject.activeSelf, "The returned projectile remained active.");
+                reused = bullet;
             }
             Require(HasBurst("ShadowKingDefeatBurst") && Time.timeScale == 0, "Boss defeat burst or hit stop did not start.");
             session = Object.FindAnyObjectByType<LevelSession>();
