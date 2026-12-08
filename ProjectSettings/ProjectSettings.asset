@@ -300,124 +300,59 @@ PlayerSettings:
   AndroidAppBundleSizeToValidate: 150
   AndroidReportGooglePlayAppDependencies: 1
   androidSymbolsSizeThreshold: 800
-  m_BuildTargetIcons: []
+  m_BuildTargetIcons:
+  - m_BuildTarget: 
+    m_Icons:
+    - serializedVersion: 2
+      m_Icon: {fileID: 2800000, guid: dcacc573752e8a54f8882fd556644285, type: 3}
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 0
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
-      m_SubKind:
+      m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 324
       m_Height: 324
       m_Kind: 2
-      m_SubKind:
+      m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 216
       m_Height: 216
       m_Kind: 2
-      m_SubKind:
+      m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 162
       m_Height: 162
       m_Kind: 2
-      m_SubKind:
+      m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 108
       m_Height: 108
       m_Kind: 2
-      m_SubKind:
+      m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: 08f5936fc9c657edbe8cd13de54b316e, type: 3}
-      - {fileID: 2800000, guid: 67d6117fb8035ba9ac28af4eec6f17f9, type: 3}
+      - {fileID: 2800000, guid: 4fd5b08a39ca837479896346085b5138, type: 3}
+      - {fileID: 2800000, guid: aa7497e35f385a64eadbc266e6beef9b, type: 3}
       m_Width: 81
       m_Height: 81
       m_Kind: 2
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 192
-      m_Height: 192
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 144
-      m_Height: 144
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 96
-      m_Height: 96
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 72
-      m_Height: 72
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 48
-      m_Height: 48
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 36
-      m_Height: 36
-      m_Kind: 0
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 192
-      m_Height: 192
-      m_Kind: 1
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 144
-      m_Height: 144
-      m_Kind: 1
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 96
-      m_Height: 96
-      m_Kind: 1
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 72
-      m_Height: 72
-      m_Kind: 1
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 48
-      m_Height: 48
-      m_Kind: 1
-      m_SubKind:
-    - m_Textures:
-      - {fileID: 2800000, guid: 332f15cd96b052b7b3d34547158c0b09, type: 3}
-      m_Width: 36
-      m_Height: 36
-      m_Kind: 1
-      m_SubKind:
+      m_SubKind: 
   - m_BuildTarget: iPhone
     m_Icons:
     - m_Textures: []
@@ -807,7 +742,7 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
   scriptingDefineSymbols:
-    Android:
+    Android: 
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
