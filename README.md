@@ -1,5 +1,7 @@
 # Darius Game
 
+The Android 1.1.0 release handoff is in [RELEASE_NOTES.md](RELEASE_NOTES.md). See the [script map](SCRIPT_MAP.md), [profiling procedure](PERFORMANCE_REPORT.md), [device QA checklist](QA_REPORT.md), and [Play listing draft](STORE_LISTING.md).
+
 Darius Game is a 2D pixel platformer developed in Unity 6.
 
 The player controls a superhero named DariusMan. The main goal is to explore different levels, collect coins, defeat enemies, avoid obstacles, and reach the exit gate.

@@ -1,5 +1,13 @@
 # Development Decisions — Darius Game
 
+## Android release preparation
+
+- The player projectile pool belongs to the scene and resets launch state on reuse. Boss hit deduplication belongs to each launch so a reused bullet can still deal exactly one hit.
+- Rewarded revival uses 1 HP and keeps the current session. The boss restarts its attack loop after a revive and retains its HP and phase. The supported interstitial placement is Next Level.
+- Language assets use Unity Localization StringTables packaged locally. The chosen locale persists separately from progress and survives Reset Progress. TMP presentation retains the legacy UI references used by scene setup tools.
+- Android release and profiling builds have separate output paths. Release signing is configured by the key owner outside the repository.
+- Unity 6000.6.0f1 enforces Android API 26 as its minimum. The release retains this engine and uses target API 36.
+
 ## Week 10 — Enemy AI
 
 - **Goal:** Implement three different enemy AI behaviors for Stage 2 — Enemy AI Arena.
