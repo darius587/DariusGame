@@ -257,6 +257,8 @@ namespace Zhuzbai.Platformer
                     ClearBanner();
                     nextBannerLoad = Time.realtimeSinceStartupAsDouble + 30;
                 });
+                banner.OnAdFullScreenContentOpened += () => OnMainThread(RecordFullscreen);
+                banner.OnAdFullScreenContentClosed += () => OnMainThread(RecordFullscreen);
                 banner.LoadAd(new AdRequest());
                 banner.Hide();
                 return;
