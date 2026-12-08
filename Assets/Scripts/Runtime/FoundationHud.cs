@@ -18,12 +18,14 @@ namespace Zhuzbai.Platformer
         {
             if (session != null) session.Changed += Refresh;
             if (health != null) health.Changed += OnHealthChanged;
+            ReleaseLanguage.Changed += Refresh;
         }
         private void Start() => Refresh();
         private void OnDisable()
         {
             if (session != null) session.Changed -= Refresh;
             if (health != null) health.Changed -= OnHealthChanged;
+            ReleaseLanguage.Changed -= Refresh;
         }
         private void OnHealthChanged(int value) => Refresh();
         private void Refresh()
@@ -36,9 +38,10 @@ namespace Zhuzbai.Platformer
                 levelBadge.sprite = levelBadges[session.Definition.LevelNumber - 1];
             if (levelBadge != null && session.Definition != null)
             {
-                // The old badges have English letters baked into the pixels.
-                levelBadge.enabled = false;
-                if (levelIndicator != null) levelIndicator.enabled = true;
+                int level = session.Definition.LevelNumber;
+                bool useEnglishBadge = ReleaseLanguage.IsEnglish && level >= 1 && level <= levelBadges.Length;
+                levelBadge.enabled = useEnglishBadge;
+                if (levelIndicator != null) levelIndicator.enabled = !useEnglishBadge;
             }
             if (completionBanner != null) completionBanner.SetActive(session.Completed && levelIndicator == null);
             if (status != null && healthCounter == null)

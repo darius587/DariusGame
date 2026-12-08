@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Interface
+  m_EditorClassIdentifier:
+  m_SharedTableData: {fileID: 11400000, guid: c30b5340494459b4a4cd96f4e7b37ee9, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: b0d70508960f51329a5e3151f05c31d1, type: 2}
+  - {fileID: 11400000, guid: 388249daf14252058ae600789c33a388, type: 2}
+  - {fileID: 11400000, guid: 4a85d0f4cf255146a6cd954e0ffe2683, type: 2}
+  m_Extensions: []
+  m_Group: Localization
+  references:
+    version: 2
+    RefIds: []

@@ -71,6 +71,18 @@ namespace Zhuzbai.Platformer
                 yield return new WaitForSeconds(phase2 ? stats.bossPhase2Cooldown : stats.bossCooldown);
             }
         }
+
+        internal void PrepareForRevival()
+        {
+            if (health.IsDead) return;
+            StopAllCoroutines();
+            ClearProjectiles();
+            WarningText = "";
+            warning.gameObject.SetActive(false);
+            animator.ResetTrigger("Attack");
+            animator.ResetTrigger("Damage");
+            StartCoroutine(AttackLoop());
+        }
         private bool Spawn(Vector2 position, Vector2 velocity)
         {
             if (!Ready) return false;

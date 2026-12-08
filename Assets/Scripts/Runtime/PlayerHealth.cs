@@ -94,5 +94,15 @@ namespace Zhuzbai.Platformer
             GetComponent<PlayerFoundation>()?.ResetAfterRespawn();
             Physics2D.SyncTransforms();
         }
+
+        internal bool Revive()
+        {
+            if (!IsDead || MaximumHealth <= 0) return false;
+            CurrentHealth = 1;
+            lastAbyssFrame = -1;
+            Respawn();
+            Changed?.Invoke(CurrentHealth);
+            return true;
+        }
     }
 }

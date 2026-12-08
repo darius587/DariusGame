@@ -9,14 +9,18 @@ namespace Zhuzbai.Platformer
         private RectTransform rect;
         private Rect previous;
         private Vector2Int previousSize;
+        private float previousBannerHeight;
         private void Awake() => rect = (RectTransform)transform;
         private void LateUpdate()
         {
             var size = new Vector2Int(Screen.width, Screen.height);
             if (size.x <= 0 || size.y <= 0) return;
             Rect safe = Screen.safeArea;
-            if (safe == previous && size == previousSize) return;
-            ApplyAnchors(rect, safe, size);
+            float bannerHeight = AdService.Instance != null && gameObject.scene.name == "MainMenu" ? AdService.Instance.BannerHeight : 0;
+            if (safe == previous && size == previousSize && bannerHeight == previousBannerHeight) return;
+            Rect usable = safe;
+            usable.yMin = Mathf.Max(usable.yMin, bannerHeight);
+            ApplyAnchors(rect, usable, size);
             if (cornerButtons != null)
             {
                 var position = cornerButtons.anchoredPosition;
@@ -25,6 +29,7 @@ namespace Zhuzbai.Platformer
             }
             previous = safe;
             previousSize = size;
+            previousBannerHeight = bannerHeight;
         }
 
         internal static void ApplyAnchors(RectTransform target, Rect safe, Vector2Int size)

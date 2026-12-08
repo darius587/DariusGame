@@ -17,6 +17,7 @@ namespace Zhuzbai.Platformer
         private static int selected;
         private static TMP_FontAsset font;
         internal static event Action Changed;
+        internal static bool IsEnglish => selected == 0;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
@@ -29,7 +30,7 @@ namespace Zhuzbai.Platformer
                 Tables[i] = Resources.Load<StringTable>("Release/Localization/Interface_" + Codes[i]);
             }
             var source = Resources.Load<Font>("Release/NotoSans-Regular");
-            if (source != null && Shader.Find("TextMeshPro/Distance Field") != null)
+            if (source != null && Shader.Find("TextMeshPro/Mobile/Distance Field") != null)
                 font = TMP_FontAsset.CreateFontAsset(source);
         }
 
@@ -47,6 +48,7 @@ namespace Zhuzbai.Platformer
         {
             if (string.IsNullOrWhiteSpace(source)) return source;
             if (source == "LANGUAGE") return Read(source) + " · " + (Locales[selected] != null ? Locales[selected].LocaleName : Codes[selected]);
+            if (source == "DARIUS\nGAME") return source;
             if (selected == 0) return source;
             string exact = Find(source);
             if (exact != null) return exact;
@@ -105,6 +107,7 @@ namespace Zhuzbai.Platformer
         private TextMeshProUGUI display;
         private string previous;
         private bool previousEnabled;
+        private Color sourceColor;
 
         internal void Bind(Text original, TMP_FontAsset font)
         {
@@ -136,8 +139,8 @@ namespace Zhuzbai.Platformer
                 TextAnchor.LowerRight => TextAlignmentOptions.BottomRight,
                 _ => TextAlignmentOptions.Center
             };
-            display.color = source.color;
-            source.color = new Color(source.color.r, source.color.g, source.color.b, 0);
+            sourceColor = source.color;
+            display.color = sourceColor;
             source.RegisterDirtyVerticesCallback(Refresh);
             ReleaseLanguage.Changed += Refresh;
             Refresh();
@@ -148,8 +151,12 @@ namespace Zhuzbai.Platformer
             if (source == null || display == null) return;
             previous = source.text;
             previousEnabled = source.enabled;
-            display.enabled = previousEnabled;
-            display.text = ReleaseLanguage.Translate(previous);
+            string localized = ReleaseLanguage.Translate(previous);
+            bool translated = localized != previous;
+            display.enabled = previousEnabled && translated;
+            if (display.text != localized) display.text = localized;
+            var color = translated ? new Color(sourceColor.r, sourceColor.g, sourceColor.b, 0) : sourceColor;
+            if (source.color != color) source.color = color;
         }
 
         private void LateUpdate()

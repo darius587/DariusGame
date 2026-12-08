@@ -10,6 +10,7 @@ namespace Zhuzbai.Platformer
         [SerializeField] private GameMenuController controller = null;
         [SerializeField] private MenuCommand command = MenuCommand.Play;
         private Button button;
+        internal MenuCommand Command => command;
         private void OnEnable()
         {
             if (controller == null) controller = GetComponentInParent<GameMenuController>(true);
