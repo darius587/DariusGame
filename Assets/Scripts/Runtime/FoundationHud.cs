@@ -36,9 +36,9 @@ namespace Zhuzbai.Platformer
                 levelBadge.sprite = levelBadges[session.Definition.LevelNumber - 1];
             if (levelBadge != null && session.Definition != null)
             {
-                bool hasBadge = session.Definition.LevelNumber <= levelBadges.Length;
-                levelBadge.enabled = hasBadge;
-                if (levelIndicator != null) levelIndicator.enabled = !hasBadge;
+                // The old badges have English letters baked into the pixels.
+                levelBadge.enabled = false;
+                if (levelIndicator != null) levelIndicator.enabled = true;
             }
             if (completionBanner != null) completionBanner.SetActive(session.Completed && levelIndicator == null);
             if (status != null && healthCounter == null)

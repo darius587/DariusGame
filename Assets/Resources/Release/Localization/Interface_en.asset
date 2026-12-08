@@ -1,0 +1,328 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: "Interface_en"
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c30b5340494459b4a4cd96f4e7b37ee9, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1
+    m_Localized: "DARIUS GAME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2
+    m_Localized: "A LITTLE WORLD. A BIG ADVENTURE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3
+    m_Localized: "EXPLORE  /  COLLECT  /  ADVENTURE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4
+    m_Localized: "PLAY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5
+    m_Localized: "QUIT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6
+    m_Localized: "BACK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7
+    m_Localized: "SELECT STAGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8
+    m_Localized: "STAGE 1 — CAMPAIGN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9
+    m_Localized: "STAGE 2 — ENEMY AI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10
+    m_Localized: "GREEN VALLEY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11
+    m_Localized: "DESERT CANYON"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12
+    m_Localized: "DARK CASTLE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13
+    m_Localized: "SHADOW KING"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14
+    m_Localized: "SHADOW KING'S THRONE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15
+    m_Localized: "ENEMY ARENA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16
+    m_Localized: "{0} — LOCKED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17
+    m_Localized: "{0} — COMPLETE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18
+    m_Localized: "BEST {0}    TOTAL COINS {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19
+    m_Localized: "SETTINGS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20
+    m_Localized: "LANGUAGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21
+    m_Localized: "PRIVACY POLICY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22
+    m_Localized: "PRIVACY OPTIONS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23
+    m_Localized: "FULLSCREEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24
+    m_Localized: "MASTER VOLUME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25
+    m_Localized: "GAME SOUNDS (SFX)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26
+    m_Localized: "MUSIC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27
+    m_Localized: "RESET PROGRESS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28
+    m_Localized: "Reset progress and audio and display settings? Your language will be kept."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29
+    m_Localized: "Reset failed. Check file permissions and retry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30
+    m_Localized: "CONFIRM RESET"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31
+    m_Localized: "CANCEL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32
+    m_Localized: "CONTROLS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33
+    m_Localized: "KEYBOARD & MOUSE\nA / D or arrow keys - Move\nSpace - Jump\nX or left mouse button - Fire\n\nMOBILE\nMobile joystick - Move\nJUMP button - Jump\nFIRE button - Fire\n\nGAMEPAD\nLeft stick / South / West"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34
+    m_Localized: "MOVE  A/D or arrows    JUMP  Space    FIRE  X / left click   |   Gamepad supported"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35
+    m_Localized: "PAUSED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36
+    m_Localized: "RESUME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37
+    m_Localized: "MAIN MENU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38
+    m_Localized: "HOW TO PLAY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39
+    m_Localized: "GOT IT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40
+    m_Localized: "X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41
+    m_Localized: "GAME OVER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42
+    m_Localized: "RETRY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43
+    m_Localized: "WATCH AD TO REVIVE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44
+    m_Localized: "REVIVE UNAVAILABLE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45
+    m_Localized: "AD IN PROGRESS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46
+    m_Localized: "YOU WIN!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47
+    m_Localized: "ARENA CLEARED!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48
+    m_Localized: "LEVEL COMPLETE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49
+    m_Localized: "LEVEL COMPLETE!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50
+    m_Localized: "NEXT LEVEL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51
+    m_Localized: "REPLAY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52
+    m_Localized: "JUMP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53
+    m_Localized: "FIRE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54
+    m_Localized: "COINS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55
+    m_Localized: "LEVEL {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56
+    m_Localized: "LEVEL {0} — {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57
+    m_Localized: "COINS {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58
+    m_Localized: "COINS {0}/{1}    HEALTH {2}/{3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59
+    m_Localized: "{0} HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60
+    m_Localized: "{0} FPS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61
+    m_Localized: "JUICE ON"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62
+    m_Localized: "JUICE OFF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63
+    m_Localized: "ENERGY SHOT - DODGE!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64
+    m_Localized: "LOW WAVE - JUMP!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65
+    m_Localized: "DEFEATED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66
+    m_Localized: "Reach the exit. Collect up to 8 optional coins to improve your score."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67
+    m_Localized: "Reach the exit, avoid falling rocks and enemies. Collect up to 10 optional coins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68
+    m_Localized: "Reach the exit, avoid bombs and use moving platforms. Collect up to 12 optional coins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69
+    m_Localized: "Collect all three coins and reach the exit. Use the cover wall to break the Shooter's aim, and jump onto the platforms to dodge melee attacks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70
+    m_Localized: "Defeat SHADOW KING: land 15 energy blasts. Dodge warned shots and jump over Phase 2 waves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71
+    m_Localized: "Hit Shadow King with 15 energy blasts. Dodge aimed shots and jump over low waves in Phase 2. Retry restarts the fight. An available rewarded ad can revive you once."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72
+    m_Localized: "Collect all three coins to open the exit. Break the Shooter's line of sight behind cover. Jump over the Charger or use the raised route."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73
+    m_Localized: "Reach the exit to finish the level. Collect optional coins to improve your score. Avoid falls, enemies, rocks, and bombs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74
+    m_Localized: "Collect the required coins and reach the unlocked exit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75
+    m_Localized: "1. Reach the exit gate to finish the level, even with zero coins.\n\n2. Coins are optional. Collect them to improve your score and total coins.\n\n3. You have 3 HP. Avoid abyss falls, enemies, falling rocks, and bombs.\n\n4. Complete all four levels to win."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76
+    m_Localized: "1. Collect three coins to unlock the exit.\n\n2. Use cover to block the Shooter's aim.\n\n3. Jump over the Charger or take the raised route."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77
+    m_Localized: "1. Collect all coins to unlock the exit gate.\n\n2. Reach the unlocked gate to finish the level.\n\n3. You have 3 HP. Avoid abyss falls, enemies, falling rocks, and bombs.\n\n4. Complete all three levels to win."
+    m_Metadata:
+      m_Items: []
