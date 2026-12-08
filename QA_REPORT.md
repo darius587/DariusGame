@@ -8,6 +8,7 @@
 - Unity Package Manager installed Google Mobile Ads 11.7.0 and Unity Localization 1.5.14. A separate Gradle 9.1 dependency probe resolved the official Android Ads and UMP libraries. This verified Maven resolution independently of Unity’s final Android package.
 - Unity’s project validation passed, including locale and string-table loading, TMP atlas coverage, save behavior, and the existing gameplay, UI, and audio configuration checks.
 - Unity’s Play Mode suite passed. It used physical projectile hits to defeat Shadow King with the same pooled instance reused across shots. It also checked jump and landing effects, coins, arena combat, pause, audio, hazards, campaign completion, and progression. The shader pixel probe was skipped in headless mode.
+- A local callback probe compiled the actual Android `AdService.cs` against simulated Unity and Google SDK callbacks. It passed consent gating, single initialization, banner show/hide, earned rewards after closure, early closure, show failure, duplicate callbacks, the 180-second boundary, and the cold-start cooldown. The local probe is at `build/ReleaseValidation/AdFlowProbe` and can be rerun with the Unity-bundled .NET SDK and `dotnet run --project build/ReleaseValidation/AdFlowProbe/AdFlowProbe.csproj`.
 
 ## Device checklist
 
