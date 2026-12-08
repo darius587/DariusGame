@@ -17,4 +17,6 @@ To verify UI setup regeneration, run the existing main-menu or campaign UI setup
 
 **Existing debug APKs use a different key.** Android blocks installation over the same package if the signing key changes. Preserve needed test progress before uninstalling the debug build, or use a clean device. A Play-distributed install is signed with the Play app signing key, which can also differ from the locally signed APK.
 
+The verified internal profiling artifact is `build/DariusGame-Pooled-Profiling.apk`. Its signature uses the existing Android debug key. A Windows Ninja path-length failure during packaging was resolved by using the standard shorter Gradle cache. The signed release APK and AAB require the authorized upload key.
+
 See [QA_REPORT.md](QA_REPORT.md), [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md), [SCRIPT_MAP.md](SCRIPT_MAP.md), and the [release file index](RELEASE_FILE_INDEX.md). The release handoff requires signed artifact verification and device QA before distribution.

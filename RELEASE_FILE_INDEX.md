@@ -70,8 +70,6 @@ A	Assets/AddressableAssetsData/DefaultObject.asset
 A	Assets/AddressableAssetsData/DefaultObject.asset.meta
 A	Assets/AddressableAssetsData/ProfileDataSourceSettings.asset
 A	Assets/AddressableAssetsData/ProfileDataSourceSettings.asset.meta
-A	Assets/AddressableAssetsData/link.xml
-A	Assets/AddressableAssetsData/link.xml.meta
 A	Assets/Art/Branding.meta
 A	Assets/Art/Branding/LauncherBackground.png
 A	Assets/Art/Branding/LauncherBackground.png.meta
